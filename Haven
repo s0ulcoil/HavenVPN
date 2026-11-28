@@ -1,28 +1,23 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMjguMTEuMjYgMTA6MjAg0JzQodCaCtC/0LXRgNC10LQg0L/QvtC00LrQu9GO0YfQtdC90LjQtdC8INC/0YDQvtCy0LXRgNGP0LnRgtC1INC/0LjQvdCzIC0g4o+x77iPIArQvdC1INGA0LDQsdC+0YLQsNC10YI/INC+0LHQvdC+0LLQuNGC0LUgLSDwn5SE77iP
+#announce:  base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMjguMTEuMjYgMTA6Mzgg0JzQodCaCtC/0LXRgNC10LQg0L/QvtC00LrQu9GO0YfQtdC90LjQtdC8INC/0YDQvtCy0LXRgNGP0LnRgtC1INC/0LjQvdCzIC0g4o+x77iPIArQvdC1INGA0LDQsdC+0YLQsNC10YI/INC+0LHQvdC+0LLQuNGC0LUgLSDwn5SE77iP
 
-🇮🇷 Иран
-hysteria2://fb721937-6284-4892-9cbd-c3ba2cb66b4a@85.8.201.247:443?sni=cdn.mornismp.ru&alpn=h3&insecure=0#🇮🇷 HavenVPN | Иран #1
+🇳🇱 Нидерланды
+vless://f4b08bf1-d9bd-4755-aa88-ba922282c608@37.18.14.25:18442?flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=firefox&sni=sbmicro731.alexdjane.am&pbk=qcQLgmXcaZnmi6G19qfREf1_vj-f05z8CVW0q8-4vyQ&sid=fdf358c631f381c3#🇳🇱 HavenVPN | Нидерланды #1
+hysteria2://gedVLrr9_QweVH_nJbuLDfst_SK69XwbtDo8Yfu7@5.182.226.124:443?sni=5.182.226.124&alpn=h3&insecure=0#🇳🇱 HavenVPN | Нидерланды #2
+vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@nl.alpheratzz.org:8443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=api-v1-6b09ce88.vmagnum.win&alpn=h2&fp=firefox&type=tcp#🇳🇱 HavenVPN | Нидерланды #3
 
 🇵🇱 Польша
-vless://1de7c996-62d9-40dc-9848-0eee29259cd6@188.225.82.87:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=parts.autodom13.ru&fp=firefox&pbk=YziWEQOppDZwYIugLcrkVf_5s63IBsM04fby_06cdDE&sid=fd1776655ed8020d&type=tcp#🇵🇱 HavenVPN | Польша #1
-
-🇮🇱 Израиль
-vless://fb721937-6284-0002-9cbd-c3ba2cb66b4a@46.173.26.242:2083?encryption=none&security=tls&sni=cdn.mornismp.ru&alpn=h2&fp=edge&type=xhttp&path=%2Ftransport%2Fxhttp&mode=auto#🇮🇱 HavenVPN | Израиль #1
+vless://f4b08bf1-d9bd-4755-aa88-ba922282c608@37.18.14.25:18442?flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=firefox&sni=sbmicro731.alexdjane.am&pbk=qcQLgmXcaZnmi6G19qfREf1_vj-f05z8CVW0q8-4vyQ&sid=fdf358c631f381c3#🇵🇱 HavenVPN | Польша #1
 
 🇩🇪 Германия
-vless://fb721937-6284-0019-9cbd-c3ba2cb66b4a@46.173.26.242:2083?encryption=none&security=tls&sni=cdn.mornismp.ru&alpn=h2&fp=edge&type=xhttp&path=%2Ftransport%2Fxhttp&mode=auto#🇩🇪 HavenVPN | Германия #1
+hysteria2://cc84e386-b814-4cc8-bef1-a0732da9a6b3@201.4.100.25:5443?sni=betmenvpn.store&alpn=h3&insecure=0#🇩🇪 HavenVPN | Германия #1
 
-🇪🇪 Эстония
-vless://fb721937-6284-001b-9cbd-c3ba2cb66b4a@85.8.201.247:2083?encryption=none&security=tls&sni=cdn.mornismp.ru&alpn=h2&fp=edge&type=xhttp&path=%2Ftransport%2Fxhttp&mode=auto#🇪🇪 HavenVPN | Эстония #1
-
-🇫🇷 Франция
-vless://c53ea5e9-ed8b-4990-805d-7f1d6451426c@83.243.86.215:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=durov.sky-vault.top&fp=firefox&pbk=fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI&sid=3cbc3d737fb9c4af&type=tcp#🇫🇷 HavenVPN | Франция #1
-
-🇫🇮 Финляндия
-vless://f4b08bf1-d9bd-4755-aa88-ba922282c608@193.124.66.208:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=rufinmicro1.gangplatform.com&fp=qq&pbk=7LBetmnWiUHWLTnW_sflaJvDfgSkTIe1BE6zw_dg1xY&sid=899cbfb833ccbe51&type=tcp#🇫🇮 HavenVPN | Финляндия #1
+🇰🇿 Казахстан
+vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@196.198.111.189:8443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=usr-6b09ce88-api-v3.alcors.net&fp=firefox&type=tcp#🇰🇿 HavenVPN | Казахстан #1
+vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@196.198.111.181:8443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=usr-6b09ce88-api-v3.alcors.net&fp=firefox&type=tcp#🇰🇿 HavenVPN | Казахстан #2
+vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@196.198.111.173:8443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=usr-6b09ce88-api-v3.alcors.net&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#🇰🇿 HavenVPN | Казахстан #3
 
 🇷🇺 Белые списки
 vless://5b20b66b-5e7e-4c00-a3b0-ce5de8611c4d@185.18.250.2:443?encryption=none&security=tls&sni=worker3.simax49258.workers.dev&fp=firefox&type=ws&host=&path=%2F6q9UJmS2CckAEFb1%3Fed%3D2560#🇷🇺 HavenVPN | Белые списки #1
