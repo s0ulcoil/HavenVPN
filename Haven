@@ -23,9 +23,6 @@ hysteria2://5fae7807-ade8-487e-94b5-7e4030c26b0f@94.249.225.71:443?sni=nl2.nuvor
 🇪🇪 Эстония
 vless://ccfe4701-f831-4531-b189-41c17a610824@132.243.65.185:443?encryption=none&security=reality&sni=player.vimeo.com&fp=firefox&pbk=UZKrOusu0M0i3gnqDanh2yXXkTibNEjj41Hsvah2XlI&type=xhttp&path=%2F&mode=auto#🇪🇪 HavenVPN | Эстония #1
 
-🇩🇪 Германия
-vless://ccfeb51c-4d82-498c-a35a-d5681e2e17ef@212.115.55.88:8443?encryption=none&security=tls&sni=lesnoy-cherdak.duckdns.org&alpn=h2%2Chttp%2F1.1&fp=randomized&type=grpc&serviceName=vless-grpc-reality#🇩🇪 HavenVPN | Германия #1
-
 🇫🇮 Финляндия
 trojan://XMMu8ZaAQNMB75dkPYH9xyN3c61FV6C5@152.234.245.206:8443?security=tls&sni=flf.serverstats.ru&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#🇫🇮 HavenVPN | Финляндия #1
 
@@ -33,7 +30,9 @@ trojan://XMMu8ZaAQNMB75dkPYH9xyN3c61FV6C5@152.234.245.206:8443?security=tls&sni=
 vless://b1dfb2f9-8b6c-40a5-bb45-1520e6b1cd2e@48.102.218.135:7444?encryption=none&flow=xtls-rprx-vision&security=reality&sni=ua.overload.ovh&fp=firefox&pbk=J5ITJbg5FQFembAfkogKHHQB6DigsFXQxK7xu-QMWUs&sid=a20d3ed244c76426&spx=%2F&type=tcp#🇺🇦 HavenVPN | Украина #1
 
 🇷🇺 Белые списки
-vless://6ac6d17d-040c-4fab-940e-8f5d72c3fed6@188.72.112.1:443?encryption=none&security=tls&sni=cdn-h2h-nl-1.proffx.ru&alpn=h2%2Chttp%2F1.1&fp=firefox&type=xhttp&host=cdn-h2h-nl-1.proffx.ru&path=%2Fassets%2Fapi%2Fparts%2F&mode=packet-up#🇷🇺 HavenVPN | Белые списки #1
-vless://b47f3e9d-7b0a-40fe-b650-1201ab6d1ebe@193.124.125.171:3443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=api-maps.yandex.ru&fp=firefox&pbk=KH6R_C4Hma_ipb2Di1O-IHMdfCzwkdyRyr66N55gVgI&type=tcp#🇷🇺 HavenVPN | Белые списки #2
-vless://ae110488-2586-4390-962e-fed4a1b9df82@168.113.143.8:443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=rsk4.betust.net&fp=firefox&type=tcp#🇷🇺 HavenVPN | Белые списки #3
-vless://ac2079f1-483e-42f1-93ae-4bc05e2937cc@5.42.102.98:2087?encryption=none&flow=xtls-rprx-vision-udp443&security=reality&sni=sync46.lernkino.online&fp=edge&pbk=HxIEwKgVSpjE6w4ad32tZ_wSD3wi1Du-AUplDBwkoTg&sid=08e1c3640e92c931&spx=%2F&type=tcp#🇷🇺 HavenVPN | Белые списки #4
+vless://7174e769-b7e0-006f-860c-c3230a2d3eb6@185.253.23.122:443?security=reality&sni=c2-rn102t.mustgate.org&fp=edge&pbk=Aj6Lfc0JKKROX46eHAQHlzrNpOTY9CKp7BcVj9cw8Ag&sid=75f8575e5396a2fe&flow=xtls-rprx-vision&type=tcp&headerType=none&encryption=none#🇷🇺 HavenVPN | Белые списки #1
+vless://93fd3ba7-ccc3-4f11-bf49-5ea39331f16b@cdn-be2b66.wl10.tidalframe.net:443?security=reality&sni=cdn-3f233a.wl5.streamvale.net&fp=firefox&pbk=_vuP0Wathd0PL_V39nLPB1lJWO9tLRnTcyphw1HK1kM&spx=%2F&flow=xtls-rprx-vision&type=tcp&headerType=none&encryption=none#🇷🇺 HavenVPN | Белые списки #2
+vless://93fd3ba7-ccc3-4f11-bf49-5ea39331f16b@188.225.42.83:443?security=reality&sni=cdn-3f233a.wl5.streamvale.net&fp=firefox&pbk=_vuP0Wathd0PL_V39nLPB1lJWO9tLRnTcyphw1HK1kM&flow=xtls-rprx-vision&type=tcp&encryption=none#🇷🇺 HavenVPN | Белые списки #3
+vless://b47f3e9d-7b0a-40fe-b650-1201ab6d1ebe@193.124.125.171:3443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=api-maps.yandex.ru&fp=firefox&pbk=KH6R_C4Hma_ipb2Di1O-IHMdfCzwkdyRyr66N55gVgI&type=tcp#🇷🇺 HavenVPN | Белые списки #4
+vless://ae110488-2586-4390-962e-fed4a1b9df82@168.113.143.8:443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=rsk4.betust.net&fp=firefox&type=tcp#🇷🇺 HavenVPN | Белые списки #5
+vless://ac2079f1-483e-42f1-93ae-4bc05e2937cc@5.42.102.98:2087?encryption=none&flow=xtls-rprx-vision-udp443&security=reality&sni=sync46.lernkino.online&fp=edge&pbk=HxIEwKgVSpjE6w4ad32tZ_wSD3wi1Du-AUplDBwkoTg&sid=08e1c3640e92c931&spx=%2F&type=tcp#🇷🇺 HavenVPN | Белые списки #6
