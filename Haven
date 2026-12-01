@@ -17,3 +17,6 @@ vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@nl1.jetservaki.fit:443?encryption=n
 
 🇩🇪 Германия
 vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@ge1.jetservaki.fit:443?encryption=none&security=reality&sni=ge1.jetservaki.fit&fp=firefox&pbk=qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg&sid=884b938083b628d2&type=grpc&serviceName=grpc#🇩🇪 HavenVPN | Германия #1
+
+🇷🇺 Белые списки
+vless://08fad098-c34a-4c7e-9434-b8360a0a0415@185.86.147.85:48123?encryption=none&flow=xtls-rprx-vision&security=reality&sni=passport.yandex.ru&fp=firefox&pbk=h3PxQ32Z6lviFIFgoCIZH2H9Px_4wm-jHSINA1sY_yQ&sid=cf6a9710478b871b&spx=%2F&type=tcp#🇷🇺 HavenVPN | Белые списки #1
