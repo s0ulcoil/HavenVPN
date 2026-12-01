@@ -1,27 +1,34 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64:0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDEuMTIuMjAyNiAxMDozMiDQvNGB0LoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
-
-
-🇪🇪 Эстония
-hysteria2://89a4df1a-9b59-42e9-8dea-f859b0161d29@94.183.170.54:443?sni=w2y31bt.codyone.ru&alpn=h3&insecure=0#🇪🇪 HavenVPN | Эстония #1
-vless://bab61ae8-b04f-474a-9268-d6becc3ca487@2.26.128.99:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=conf.emaar.ru&fp=firefox&pbk=n6uqg76Ky-Vl-HUDF_iwZTaK3L_iQ_YoFP92U8PPYS0&sid=6d2a8e5f1b9c3704&type=tcp#🇪🇪 HavenVPN | Эстония #2
-
-🇰🇿 Казахстан
-hysteria2://b71c9fb5-fcdd-427e-816a-15dd2e511829@94.198.220.229:443?sni=kz1.my-cdn.org&alpn=h3&insecure=0#🇰🇿 HavenVPN | Казахстан #1
-vless://3a0b4764-9a78-48a9-be8b-7d7d66d0a92b@95.56.251.86:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=kodorm.com&fp=firefox&pbk=JuYKqCLiKQWzhFnRQQzinaqWLS372OpyfFPobQ6IrG0&sid=9237e60cd3088a4a&type=tcp#🇰🇿 HavenVPN | Казахстан #2
-
-🇳🇱 Нидерланды
-hysteria2://f282112b-3220-4b07-8d93-fffc35b73e74@adam-net3.neurokits.online:8444?sni=adam-net3.neurokits.online&alpn=h3&insecure=0#🇳🇱 HavenVPN | Нидерланды #1
-vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@nl1.jetservaki.fit:443?encryption=none&security=reality&sni=nl1.jetservaki.fit&fp=firefox&pbk=qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg&sid=884b938083b628d2&type=grpc&serviceName=grpc#🇳🇱 HavenVPN | Нидерланды #2
-vless://e3b4183a-a631-4afa-ba34-e092ed662b6c@gpuger1.inboxlv.app:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=gpuger1.inboxlv.app&pbk=12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM#🇳🇱 HavenVPN | Нидерланды #3
-hysteria2://eac84acd-2fd2-4c61-8ed7-05c008f00d25@150.251.142.35:8443?sni=speedtestmark.com#🇳🇱 HavenVPN | Нидерланды #4
+#announce:  base64:0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDIuMTIuMjAyNiAwMDowMCDQvNGB0LoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
 
 🇩🇪 Германия
-vless://09cf3270-bf1a-42fd-b70b-4b41a6ca25a3@ge1.jetservaki.fit:443?encryption=none&security=reality&sni=ge1.jetservaki.fit&fp=firefox&pbk=qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg&sid=884b938083b628d2&type=grpc&serviceName=grpc#🇩🇪 HavenVPN | Германия #1
+vless://c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f@21fe89t.de35.h1clayd.shop:443?type=tcp&headerType=none&security=reality&fp=firefox&sni=21fe89t.de35.h1clayd.shop&pbk=h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do&sid=e8ad90b7cad2ed75#🇩🇪 HavenVPN | Германия #1
 vless://c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f@153.56.231.182:443?type=tcp&security=reality&fp=firefox&sni=21fe89t.de35.h1clayd.shop&pbk=h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do&sid=e8ad90b7cad2ed75#🇩🇪 HavenVPN | Германия #2
+vless://2c901d22-8586-4682-8d6c-2634672b1517@153.52.84.75:443?flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=firefox&sni=fr.ussr.party&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc#🇩🇪 HavenVPN | Германия #3
+vless://f71db281-a189-47f0-b6db-9909083d399d@2.31.212.188:3939?flow=xtls-rprx-vision&type=tcp&headerType=none&security=reality&fp=firefox&sni=ai.android&pbk=dnnN66V_xqEbGoG5P8E_Zqk3TaZt2lM4SI9N7Ana7FA&sid=d9a2600fdecd7be2#🇩🇪 HavenVPN | Германия #4
+
+🇫🇮 Финляндия
+vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@ea3933t.fi1.h1clayd.click:443?type=tcp&headerType=none&security=reality&fp=firefox&sni=ea3933t.fi1.h1clayd.click&pbk=WAUjpahuVwoBV0yxsKiEUQZC5lm5IGAm7DwRMAo6ogY&sid=8bb8b79f1b956c75#🇫🇮 HavenVPN | Финляндия #1
+vless://0876cfec-41c7-4b1d-9e08-a082b735efa9@62.60.255.129:10443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=qq&sni=fi1.healvpn.space&pbk=S2eD61fCVg8SCE4JWloODFxnwhssnZjJ2xh0F4ELER4&sid=b48d95177b2468a8#🇫🇮 HavenVPN | Финляндия #2
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpqVURLLWRua0xlNWlud2xjWktrVWE4eGN6LUpydHNUVg==@185.20.136.240:1080#🇫🇮 HavenVPN | Финляндия #3
+
+🇬🇧 Великобритания
+vless://89d519a3-f4ef-452d-909a-22c66ff65175@50.7.221.230:443?type=grpc&security=tls&fp=firefox&sni=znbzdnccicwu.qwbinhfywema.bid&serviceName=cdnsync.v2.Transfer#🇬🇧 HavenVPN | Великобритания #1
+
+🇨🇭 Швейцария
+vless://18c0d157-7601-45b6-8a7b-d5211a993cb5@3c40f5g.ch5.h1clayd.click:443?type=grpc&security=reality&fp=firefox&sni=3c40f5g.ch5.h1clayd.click&pbk=nm5NFxDlm2Z_nKCKnoPBvwQO3fbsue5etHncamPdCCQ&sid=414f4cc0a95d0268&spx=/&serviceName=fdb2cb9b4c58#🇨🇭 HavenVPN| Швейцария #1
+
+🇰🇿 Казахстан
+vless://f121ffc8-f6dc-4728-a871-a05e3f9cf8c5@196.198.111.123:443?type=xhttp&security=tls&fp=safari&sni=cab-6b09ce88.ferrin.uk&path=/&mode=stream-one&alpn=h2#🇰🇿 HavenVPN | Казахстан #1
+
+🇳🇱 Нидерланды
+vless://ab5f5575-0c76-460c-b2b3-447eee049c25@46.229.243.179:8443?type=grpc&security=reality&fp=firefox&sni=freedompiece.riseapps.uk&pbk=FD9SZdOz-9kGA4hFRzNPLCCmI76t31w6pCX69YWGckU&sid=0f17d846751676df&serviceName=rise-grpc&mode=gun#🇳🇱 HavenVPN | Нидерланды #1
 
 🇷🇺 Белые списки
-vless://f656c4b9-54dc-44cc-a142-e242ce687e56@78.159.250.83:443?flow=xtls-rprx-vision&type=tcp&security=tls&fp=firefox&sni=dualarrow.net&alpn=http/1.1#🇷🇺 HavenVPN | Белые списки #1
-vless://59c583be-e58b-4ca7-8fd3-23312c3ddf21@82.202.183.4:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=smart-api01.burevestnik.io&pbk=N1QBB-CAUDTDUnmAqXUY7MM82bCXPsgka6zlFzBGaTQ&spx=/v/7zpcwottodxve#🇷🇺 HavenVPN | Белые списки #2
+vless://d6f86ea2-e932-1b5f-aa54-e5203d42c173@168.113.141.180:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=charts.larchstatic.com&pbk=pI3tt1STrFmME-DWvLyRNkv1cOMvhjvZivgUUVb0uHw&sid=165001f96060b6bd#🇷🇺 HavenVPN | Белые списки #1
+vless://e89502d5-32ba-000b-9f1e-595661f089db@37.139.42.37:443?flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=rf.stich.my&pbk=H9fcn9PYzwPVE1egy37sbK04CCXE0dn4goOfiFFsIEs&sid=acc22b7b5ba9dbf2#🇷🇺 HavenVPN | Белые списки #2
+vless://a92573b2-9d32-4e0a-9c60-98a7232b7694@37.139.42.179:443?type=ws&security=tls&fp=firefox&sni=vivozim.vyvoz-musora.cc&path=/e8ws&host=vivozim.vyvoz-musora.cc#🇷🇺 HavenVPN | Белые списки #3
+vless://fb54f31a-5b81-43a5-a838-169d924c9fac@185.86.145.216:10458?type=xhttp&security=reality&fp=firefox&sni=max.ru&pbk=NcusujNOLaj9kiNIAMzg3BKdb3WYXMdkCgfeNHyie1E&sid=67ca97db5f330f5f&path=/aFlS06iNEzhdEdIa#🇷🇺 HavenVPN | Белые списки #4
+vless://b432a23a-acff-425c-bf69-70480cd6ed09@cdnpl.worldfly.io:443?type=xhttp&security=tls&fp=firefox&sni=cdnpl.worldfly.io&path=/api/v1/assets/&host=cdnpl.worldfly.io&mode=packet-up&extra=%7B%22xmux%22:%7B%22cMaxReuseTimes%22:0,%22maxConnections%22:4,%22hKeepAlivePeriod%22:30,%22hMaxRequestTimes%22:%22100-200%22,%22hMaxReusableSecs%22:%22600-900%22%7D,%22noSSEHeader%22:false,%22noGRPCHeader%22:true,%22uplinkDataKey%22:%22X-Client-Token%22,%22xPaddingBytes%22:%2216-64%22,%22uplinkChunkSize%22:%228000-8000%22,%22uplinkHTTPMethod%22:%22GET%22,%22scMaxBufferedPosts%22:256,%22scMaxEachPostBytes%22:%2212000-12000%22,%22uplinkDataPlacement%22:%22header%22,%22scMinPostsIntervalMs%22:%2250-150%22,%22serverMaxHeaderBytes%22:65536%7D&alpn=h2#🇷🇺 HavenVPN | Белые списки #5
