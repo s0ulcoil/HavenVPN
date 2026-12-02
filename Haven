@@ -36,3 +36,4 @@ vless://4035253a-9374-4eea-9da1-acd304dc7c9d@89.169.1.183:8443?security=reality&
 vless://fba724b8-1e2a-4164-a495-64f0ec32b5ad@5.42.107.220:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=z-TKWOWgZLfzQ-wNdwXQqVwaUgCmbchM2Xtrk1NGynU&fp=firefox&type=tcp&sni=deovhd.sonicservice.digital#🇩🇪 HavenVPN | Белые списки #2
 vless://37af0181-5598-4aad-a040-d926bcb65757@46.243.234.248:8443?type=ws&path=/api/v2/events&security=tls&sni=mistypelican.com&alpn=http/1.1&fp=firefox#🇷🇺 HavenVPN | Белые списки #3
 vless://a94b4074-2aac-4bc8-b563-9c32169f1005@node-msk1.111500.xyz:443?type=tcp&headerType=none&security=reality&fp=firefox&sni=iv.kommersant.ru&pbk=UsIT-zjeviusx9Av1bItm6yZiZCW56J1P1zvoQAOpU0&sid=0123456789abcdef#🇷🇺 HavenVPN | Белые списки #4
+vless://774c9b17-929d-464a-bff6-08fa22cc5742@95.129.236.149:443?security=tls&sni=d.nehtar.ru&type=ws&path=%2Fgateway%2Fv1%2Fws%2Fed538a1fa54bd54fb14352a847675357&encryption=none#🇷🇺 HavenVPN | Белые списки #5
