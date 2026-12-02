@@ -17,7 +17,7 @@ vless://d663f130-5d22-4228-9d1d-c9930565944f@a9427.lumariqis.com:443?flow=xtls-r
 
 🇲🇩 Молдова
 vless://bc7e6843-a67c-4f0b-a58e-68295dbb238a@get.happ8.com:443?type=grpc&mode=gun&serviceName=media.v2.PushService&security=reality&fp=firefox&sni=get.happ8.com&pbk=TU7RJgMCFTRGZ-_UST2qQTYKk-HINzJ9KgggfocX3mI&sid=dbc89af8cca7e791#🇲🇩 HavenVPN | Молдова #
-vless://bc7e6843-a67c-4f0b-a58e-68295dbb238a@assets.mediahubcorp.uk:443?type=grpc&mode=gun&serviceName=media.v2.ObjectService&security=tls&sni=assets.mediahubcorp.uk&alpn=h2,http/1.1&fp=firefox#ml HavenVPN | Молдова #2
+vless://bc7e6843-a67c-4f0b-a58e-68295dbb238a@assets.mediahubcorp.uk:443?type=grpc&mode=gun&serviceName=media.v2.ObjectService&security=tls&sni=assets.mediahubcorp.uk&alpn=h2,http/1.1&fp=firefox#🇲🇩 HavenVPN | Молдова #2
 
 🇺🇸 США
 vless://817e4d8d-75a9-42de-8809-d959248f612e@176.126.122.236:443?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4&security=reality&sni=eslfast.com&type=tcp#🇺🇸 HavenVPN | США #1
