@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce: base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDMuMTIuMjAyNiAxNzowOCDQnNCh0JoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
+#announce: base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDQuMTIuMjAyNiAwMjoxMSDQnNCh0JoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор",
@@ -20,44 +20,15 @@
   "outbounds": [
     {
       "protocol": "vless",
-      "tag": "proxy-se1",
+      "tag": "proxy-nl1",
       "settings": {
         "vnext": [
           {
-            "address": "144.31.179.230",
-            "port": 2053,
-            "users": [
-              {
-                "id": "623727ae-abe1-45e8-b839-e338289d8b9a",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "chrome",
-          "serverName": "://samsung.com",
-          "publicKey": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
-          "shortId": "cc981b746a300649"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "proxy-gb1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "api.mediasvyaz.cc",
+            "address": "waw10.jogeronlis.shop",
             "port": 443,
             "users": [
               {
-                "id": "b004845f-5c2e-4d86-b23f-34499f0bac2d",
+                "id": "e3ffef16-bbaf-410a-b7d7-7ad1d7e16c2a",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -70,24 +41,23 @@
         "security": "reality",
         "realitySettings": {
           "fingerprint": "firefox",
-          "serverName": "api.mediasvyaz.cc",
-          "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
-          "shortId": "a8",
-          "spiderX": "/"
+          "serverName": "waw10.jogeronlis.shop",
+          "publicKey": "cZ4PeraA1vd_2sGgSPh7sHuWqvOaSCbCe_qenJxN3AU",
+          "shortId": "9b641b8f24ed94bb"
         }
       }
     },
     {
       "protocol": "vless",
-      "tag": "proxy-pl1",
+      "tag": "proxy-nl2",
       "settings": {
         "vnext": [
           {
-            "address": "api.mediatropa.cc",
+            "address": "193.27.90.200",
             "port": 443,
             "users": [
               {
-                "id": "b004845f-5c2e-4d86-b23f-34499f0bac2d",
+                "id": "1609f791-7e5f-4903-8bf6-0b59859ccf3b",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -97,43 +67,10 @@
       },
       "streamSettings": {
         "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
+        "security": "tls",
+        "tlsSettings": {
           "fingerprint": "firefox",
-          "serverName": "api.mediatropa.cc",
-          "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
-          "shortId": "a8",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "proxy-pl2",
-      "settings": {
-        "vnext": [
-          {
-            "address": "189.74.116.15",
-            "port": 443,
-            "users": [
-              {
-                "id": "2f2d6c8d-4715-4e6f-8c46-8eb6933152b0",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "api.mediatropa.cc",
-          "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
-          "shortId": "a8",
-          "spiderX": "/"
+          "serverName": "://yndx-game.com"
         }
       }
     },
@@ -143,13 +80,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.141.76.216",
-            "port": 443,
+            "address": "91.98.104.85",
+            "port": 80,
             "users": [
               {
-                "id": "910cc7cb-4255-432b-80c3-873e610ac73c",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
+                "id": "f3702abe-bf68-4e6f-b9b8-9f109d111a9a",
+                "encryption": "mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM"
               }
             ]
           }
@@ -157,12 +93,167 @@
       },
       "streamSettings": {
         "network": "tcp",
+        "security": "none",
+        "tcpSettings": {
+          "header": {
+            "type": "http",
+            "request": {
+              "version": "1.1",
+              "method": "GET",
+              "path": ["/api/v1/stream"],
+              "headers": {
+                "Host": [""],
+                "User-Agent": ["Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.143 Safari/537.36"],
+                "Accept-Encoding": ["gzip, deflate"],
+                "Connection": ["keep-alive"],
+                "Pragma": "no-cache"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-pl1",
+      "settings": {
+        "vnext": [
+          {
+            "address": "94.183.167.208",
+            "port": 443,
+            "users": [
+              {
+                "id": "b6198933-aa7b-4e4c-b1eb-6c48ee438481",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": ["h2"],
+          "fingerprint": "firefox",
+          "serverName": "://gosru.com"
+        },
+        "xhttpSettings": {
+          "host": "://gosru.com",
+          "mode": "stream-one",
+          "path": "/stable-in-443/",
+          "scMaxConcurrentPosts": 10,
+          "scMaxEachPostBytes": 1000000,
+          "scMinPostsIntervalMs": 30,
+          "extra": {
+            "noSSEHeader": true,
+            "scMaxBufferedPosts": 30,
+            "scMaxEachPostBytes": 1000000,
+            "scStreamUpServerSecs": "20-80",
+            "xPaddingBytes": "64-256"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-fi1",
+      "settings": {
+        "vnext": [
+          {
+            "address": "62.238.77.72",
+            "port": 80,
+            "users": [
+              {
+                "id": "f3702abe-bf68-4e6f-b9b8-9f109d111a9a",
+                "encryption": "mlkem768x25519plus.native.0rtt.pm7ViVtIHt3CBajw2BBghBgNIHHC8F8AWxKSOVD0eUM"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "none",
+        "tcpSettings": {
+          "header": {
+            "type": "http",
+            "request": {
+              "version": "1.1",
+              "method": "GET",
+              "path": ["/api/v1/stream"],
+              "headers": {
+                "Host": [""],
+                "User-Agent": ["Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.143 Safari/537.36"],
+                "Accept-Encoding": ["gzip, deflate"],
+                "Connection": ["keep-alive"],
+                "Pragma": "no-cache"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-de2",
+      "settings": {
+        "vnext": [
+          {
+            "address": "206.1.101.206",
+            "port": 443,
+            "users": [
+              {
+                "id": "a3b65e6f-da5e-408b-ad9a-e3f648e6ccec",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
         "security": "reality",
+        "grpcSettings": {
+          "serviceName": "482c4ffd2704"
+        },
         "realitySettings": {
-          "fingerprint": "edge",
-          "serverName": "plato.ninonakano.info",
-          "publicKey": "bi6nc3_PcMa3ZxOkUH87JrRz8E7yiBJpv6Qnr46HCDY",
-          "shortId": "4098a82e9c343413",
+          "fingerprint": "firefox",
+          "serverName": "1fa2cdg.de15.hopnode.icu",
+          "publicKey": "N6oeoTenJjGs_MUWpA1TUu5wJo0KFvzUkpLm8_PDiw0",
+          "shortId": "91e925663d47f85d",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-ch1",
+      "settings": {
+        "vnext": [
+          {
+            "address": "179.43.188.10",
+            "port": 8443,
+            "users": [
+              {
+                "id": "b59f2a1e-e9a0-4faf-b04f-196a3ddabff3",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "reality",
+        "grpcSettings": {
+          "serviceName": ""
+        },
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "no.aksay.pro",
+          "publicKey": "B5-zPBBAI-UATY7rSvoggM1T65h9CfVw7yBluBNd-yI",
+          "shortId": "4a5f04a5ea205fc3",
           "spiderX": "/"
         }
       }
@@ -175,7 +266,15 @@
     "balancers": [
       {
         "tag": "BALANCER",
-        "selector": ["proxy-se1", "proxy-gb1", "proxy-pl1", "proxy-pl2", "proxy-de1"],
+        "selector": [
+          "proxy-nl1",
+          "proxy-nl2",
+          "proxy-de1",
+          "proxy-pl1",
+          "proxy-fi1",
+          "proxy-de2",
+          "proxy-ch1"
+        ],
         "fallbackTag": "direct",
         "strategy": { "type": "leastPing" }
       }
@@ -186,7 +285,15 @@
     ]
   },
   "burstObservatory": {
-    "subjectSelector": ["proxy-se1", "proxy-gb1", "proxy-pl1", "proxy-pl2", "proxy-de1"],
+    "subjectSelector": [
+      "proxy-nl1",
+      "proxy-nl2",
+      "proxy-de1",
+      "proxy-pl1",
+      "proxy-fi1",
+      "proxy-de2",
+      "proxy-ch1"
+    ],
     "pingConfig": {
       "destination": "http://gstatic.com",
       "interval": "1m",
