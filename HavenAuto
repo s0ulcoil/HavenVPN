@@ -5,15 +5,33 @@
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор",
-  "log": { "loglevel": "warning" },
-  "dns": { "queryStrategy": "UseIPv4", "servers": ["1.1.1.1", "8.8.8.8"] },
+  "log": {
+    "loglevel": "warning"
+  },
+  "dns": {
+    "queryStrategy": "UseIPv4",
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
   "inbounds": [
     {
       "listen": "127.0.0.1",
       "port": 10808,
       "protocol": "socks",
-      "settings": { "auth": "noauth", "udp": true },
-      "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"] },
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ]
+      },
       "tag": "socks"
     }
   ],
@@ -24,7 +42,7 @@
       "settings": {
         "vnext": [
           {
-            "address": "://gosru.com",
+            "address": "gosru.com",
             "port": 443,
             "users": [
               {
@@ -39,12 +57,14 @@
         "network": "xhttp",
         "security": "tls",
         "tlsSettings": {
-          "alpn": ["h2"],
+          "alpn": [
+            "h2"
+          ],
           "fingerprint": "firefox",
-          "serverName": "://gosru.com"
+          "serverName": "gosru.com"
         },
         "xhttpSettings": {
-          "host": "://gosru.com",
+          "host": "gosru.com",
           "mode": "stream-one",
           "path": "/stable-in-443/",
           "scMaxConcurrentPosts": 10,
@@ -140,7 +160,9 @@
         "network": "xhttp",
         "security": "tls",
         "tlsSettings": {
-          "alpn": ["h2"],
+          "alpn": [
+            "h2"
+          ],
           "fingerprint": "firefox",
           "serverName": "ad6d0d32.ferrin.uk"
         },
@@ -207,12 +229,22 @@
             "request": {
               "version": "1.1",
               "method": "GET",
-              "path": ["/api/v1/stream"],
+              "path": [
+                "/api/v1/stream"
+              ],
               "headers": {
-                "Host": [""],
-                "User-Agent": ["Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.143 Safari/537.36"],
-                "Accept-Encoding": ["gzip, deflate"],
-                "Connection": ["keep-alive"],
+                "Host": [
+                  ""
+                ],
+                "User-Agent": [
+                  "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.143 Safari/537.36"
+                ],
+                "Accept-Encoding": [
+                  "gzip, deflate"
+                ],
+                "Connection": [
+                  "keep-alive"
+                ],
                 "Pragma": "no-cache"
               }
             }
@@ -246,12 +278,22 @@
             "request": {
               "version": "1.1",
               "method": "GET",
-              "path": ["/api/v1/stream"],
+              "path": [
+                "/api/v1/stream"
+              ],
               "headers": {
-                "Host": [""],
-                "User-Agent": ["Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.143 Safari/537.36"],
-                "Accept-Encoding": ["gzip, deflate"],
-                "Connection": ["keep-alive"],
+                "Host": [
+                  ""
+                ],
+                "User-Agent": [
+                  "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.143 Safari/537.36"
+                ],
+                "Accept-Encoding": [
+                  "gzip, deflate"
+                ],
+                "Connection": [
+                  "keep-alive"
+                ],
                 "Pragma": "no-cache"
               }
             }
@@ -291,8 +333,172 @@
         }
       }
     },
-    { "protocol": "freedom", "tag": "direct" },
-    { "protocol": "blackhole", "tag": "block" }
+    {
+      "protocol": "vless",
+      "tag": "proxy-bs2",
+      "settings": {
+        "vnext": [
+          {
+            "address": "188.72.112.1",
+            "port": 443,
+            "users": [
+              {
+                "id": "4eef42ea-b8a1-4721-ae4d-e3725354e512",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ],
+          "fingerprint": "firefox",
+          "serverName": "cdn.mossvpn.ru"
+        },
+        "xhttpSettings": {
+          "host": "cdn.mossvpn.ru",
+          "mode": "packet-up",
+          "path": "/api/v4/media/session/poll",
+          "extra": {
+            "headers": {
+              "Accept": "application/vnd.api+json, application/json, text/plain, */*",
+              "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+              "Cache-Control": "no-cache",
+              "Pragma": "no-cache"
+            },
+            "scMaxBufferedPosts": 64,
+            "scMaxEachPostBytes": "1536-6144",
+            "scMinPostsIntervalMs": "10-30",
+            "seqKey": "offset",
+            "seqPlacement": "query",
+            "serverMaxHeaderBytes": 32768,
+            "sessionKey": "media_sid",
+            "sessionPlacement": "path",
+            "uplinkDataKey": "X-Playback-Token",
+            "uplinkDataPlacement": "header",
+            "uplinkHTTPMethod": "GET",
+            "xPaddingBytes": "48-320",
+            "xPaddingKey": "q",
+            "xPaddingMethod": "tokenish",
+            "xPaddingObfsMode": true,
+            "xPaddingPlacement": "query",
+            "xmux": {
+              "cMaxReuseTimes": "128-256",
+              "hKeepAlivePeriod": 30,
+              "hMaxRequestTimes": "600-1000",
+              "hMaxReusableSecs": "1800-3600",
+              "maxConcurrency": "8-16"
+            }
+          }
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-bs4",
+      "settings": {
+        "vnext": [
+          {
+            "address": "193.232.89.232",
+            "port": 443,
+            "users": [
+              {
+                "id": "2ca24555-1812-424e-8045-dc074e8bfb2f",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "thunder.676767676767.ru",
+          "publicKey": "ouO0CybQsKxcL78Di9xxYyeh-03Zkx6vRqROQdbJHxM"
+        },
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/assets/v3/thunder"
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-bs5",
+      "settings": {
+        "vnext": [
+          {
+            "address": "141.133.200.78",
+            "port": 443,
+            "users": [
+              {
+                "id": "bcbf97d8-2543-4caa-9021-d36c6d1b80c7",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "de2.vpnifty.ru",
+          "publicKey": "je98c04Ve928ozCwNYiAhVPNcPkybkRKPL8Ix5NoenM"
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-bs6",
+      "settings": {
+        "vnext": [
+          {
+            "address": "185.86.145.214",
+            "port": 11451,
+            "users": [
+              {
+                "id": "b447e2b3-67e4-438e-b87e-366846c22da5",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "passport.yandex.ru",
+          "publicKey": "kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10",
+          "shortId": "f28145401b4f633a"
+        },
+        "xhttpSettings": {
+          "host": "sub-edge-12-1g.xrent.cloud",
+          "mode": "auto",
+          "path": "/"
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "block"
+    }
   ],
   "routing": {
     "domainStrategy": "IPIfNonMatch",
@@ -307,15 +513,31 @@
           "proxy-fr1",
           "proxy-de1",
           "proxy-fi1",
-          "proxy-ch1"
+          "proxy-ch1",
+          "proxy-bs2",
+          "proxy-bs4",
+          "proxy-bs5",
+          "proxy-bs6"
         ],
         "fallbackTag": "direct",
-        "strategy": { "type": "leastPing" }
+        "strategy": {
+          "type": "leastPing"
+        }
       }
     ],
     "rules": [
-      { "type": "field", "network": "tcp,udp", "balancerTag": "BALANCER" },
-      { "type": "field", "ip": ["geoip:private"], "outboundTag": "direct" }
+      {
+        "type": "field",
+        "network": "tcp,udp",
+        "balancerTag": "BALANCER"
+      },
+      {
+        "type": "field",
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "direct"
+      }
     ]
   },
   "burstObservatory": {
@@ -327,7 +549,11 @@
       "proxy-fr1",
       "proxy-de1",
       "proxy-fi1",
-      "proxy-ch1"
+      "proxy-ch1",
+      "proxy-bs2",
+      "proxy-bs4",
+      "proxy-bs5",
+      "proxy-bs6"
     ],
     "pingConfig": {
       "destination": "http://gstatic.com",
