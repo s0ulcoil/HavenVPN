@@ -1,23 +1,26 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDQuMTIuMjAyNiAyMjoyNiDQnNCh0JoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
+#announce:  base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDQuMTIuMjAyNiAyMjo0OCDQnNCh0JoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
 
 🇵🇱 Польша
 vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@media-pl2.starmy.store:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=pl2.nfnpx.online&pbk=LsesLwq7kI3X91a5oygEXLOyWQwEDSSHltrCppMWCH4&sid=c47eebaddf019503&spx=%2F#%F0%9F%87%B5%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%231
 vless://b59f2a1e-e9a0-4faf-b04f-196a3ddabff3@193.111.117.188:443?encryption=none&type=tcp&security=reality&fp=firefox&sni=pl.aksay.pro&pbk=ClG6fvriBTK8donGsTlKusJ0dwRCgVDDTAGzAtZzJDY&sid=0194fcff4c551692&spx=%2F#%F0%9F%87%B5%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%232
 
-🇰🇿 Казахстан
-vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@194.87.138.206:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=kz4.nfnpx.online&pbk=dtNbSE_g8j7maCUvjpFgaqn9X7040zWVorfne-0s418&sid=c47eebaddf019503&spx=%2F#%F0%9F%87%B0%F0%9F%87%BF%20HavenVPN%20%7C%20%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%20%231
+🇫🇮 Финляндия
+vless://67433f7c-47ae-4cec-a498-346974d3fc12@fi2.huananconn.xyz:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=qq&sni=fi2.huananconn.xyz&pbk=O6EHS3Et8tzFn2Ci2XqOuF9abCLmAgScaVX59UfwZGg&sid=1ca3a17b8729#%F0%9F%87%AB%F0%9F%87%AE%20HavenVPN%20%7C%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%231
+
+🇳🇱 Нидерланды
+vless://67433f7c-47ae-4cec-a498-346974d3fc12@nl.huananconn.xyz:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=edge&sni=nl.huananconn.xyz&pbk=xjqpDKV7DlQxq6-9mTlyNN9K0_l9yIJJ-lgcX5Xh4Hs&sid=63c75080e193#%F0%9F%87%B3%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%231
 
 🇫🇷 Франция
-vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@38.180.154.151:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=fr2.nfnpx.online&pbk=HlVA72IcquHgtVxW5zOgGZgZ5g-Lcam_BAuwzgWtGzU&sid=727925419f61954b&spx=%2F#%F0%9F%87%AB%F0%9F%87%B7%20HavenVPN%20%7C%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%231
+vless://67433f7c-47ae-4cec-a498-346974d3fc12@fr2.huananconn.xyz:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=qq&sni=fr2.huananconn.xyz&pbk=Ma23TYrnwyPdFy1FaHOtKg5iNNbJ2_e57akSlqXoa0M&sid=a21df93777451caa#%F0%9F%87%AB%F0%9F%87%B7%20HavenVPN%20%7C%20%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%231
 
-🇳🇴 Норвегия
-vless://b59f2a1e-e9a0-4faf-b04f-196a3ddabff3@87.120.104.60:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=cdn.shopify.com&pbk=BdP6J16lFLZtQKwujGOU-EF0sDsKPxM6GREJTxo3mlE&sid=e4&spx=%2F#%F0%9F%87%B3%F0%9F%87%B4%20HavenVPN%20%7C%20%D0%9D%D0%BE%D1%80%D0%B2%D0%B5%D0%B3%D0%B8%D1%8F%20%231
+🇬🇧 Великобритания
+vless://67433f7c-47ae-4cec-a498-346974d3fc12@gb2.huananconn.xyz:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=gb2.huananconn.xyz&pbk=CdgvZNTlON4WsCXbwuLruYjAEu8xGAllDlmcINH6SRg&sid=4c1456cca839#%F0%9F%87%AC%F0%9F%87%A7%20HavenVPN%20%7C%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231
 
-🇨🇭 Швейцария
-vless://b59f2a1e-e9a0-4faf-b04f-196a3ddabff3@179.43.188.13:443?encryption=none&type=grpc&security=reality&fp=firefox&sni=cdn.shopify.com&pbk=VD978V7z6zBtPF4aKj1BayRaKusCUiTo7klSylUUtl4&sid=aea6d979dcc6ae30&spx=%2F#%F0%9F%87%A8%F0%9F%87%AD%20HavenVPN%20%7C%20%D0%A8%D0%B2%D0%B5%D0%B9%D1%86%D0%B0%D1%80%D0%B8%D1%8F%20%231
+🇪🇸 Испания
+vless://67433f7c-47ae-4cec-a498-346974d3fc12@es.huananconn.xyz:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=es.huananconn.xyz&pbk=KQ0hJ9qnWcwwkeVnhRBhau-m9H0qZfZgyULrZ1CHGVg&sid=30d90db4d7a9#%F0%9F%87%AA%F0%9F%87%B8%20HavenVPN%20%7C%20%D0%98%D1%81%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%20%231
 
 🇷🇺 Россия
 vless://4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11@45.151.31.184:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=user-ru24.nfnpx.online&pbk=CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30&sid=ce4cd8d433634055&spx=%2F#%F0%9F%87%B7%F0%9F%87%BA%20HavenVPN%20%7C%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D1%8F%20%231
