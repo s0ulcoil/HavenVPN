@@ -1,32 +1,32 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: 0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWEK0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDUuMTIuMjAyNiAxMToyNiDQnNCh0JoK0L/QtdGA0LXQtCDQv9C+0LTQutC70Y7Rh9C10L3QuNC10Lwg0L/RgNC+0LLQtdGA0Y/QudGC0LUg0L/QuNC90LMgLSDij7HvuI8gCtC90LUg0YDQsNCx0L7RgtCw0LXRgj8g0L7QsdC90L7QstC40YLQtSAtIPCflITvuI8=
-
-🇵🇱 Польша
-trojan://LWu8e6StnEM9z40X5PeBNpX6nGr97ZD3@151.115.101.137:443?type=tcp&security=tls&alpn=h2%2Chttp%2F1.1&fp=firefox&sni=static.24ip.me#%F0%9F%87%B5%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%231
-vless://a8dda04a-7529-4ce0-b6e3-ab1b3f15bd7f@94.183.167.232:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=pl.srv.hiddenmedia.pw&pbk=T-qDypPpfavzWteKpx1KjpW1USCjkBvNc6mzpRglw00&sid=e496f788cd4b7402&spx=%2F#%F0%9F%87%B5%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%232
-
-🇬🇧 Великобритания
-vless://432f1f11-002f-4eb2-ba07-0ae313e4a2fd@185.250.72.155:443?encryption=none&type=xhttp&security=tls&fp=firefox&sni=englnd-orng-bye-god-xn--fhq0la447aac5504dea701axr1g.maniyadg7shard.ir&path=%2F&mode=stream-one#%F0%9F%87%AC%F0%9F%87%A7%20HavenVPN%20%7C%20%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%231
-
-🇳🇱 Нидерланды
-vless://9f0831c9-913f-42b4-aa6b-fe0cd728a152@194.93.61.228:2443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=nl2.hys.braidx.tech&pbk=dGvuz-qWbuDIWpKLQWN_Q7fpY7yKmV-6pWGsEJDlsko&sid=e24a307fc0080d93&spx=%2F#%F0%9F%87%B3%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9D%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%231
-
-🇪🇪 Эстония
-hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@31.56.187.52:443?sni=ex.physics.rest&alpn=h3#%F0%9F%87%AA%F0%9F%87%AA%20HavenVPN%20%7C%20%D0%AD%D1%81%D1%82%D0%BE%D0%BD%D0%B8%D1%8F%20%231
-
-🇱🇾 Ливия
-vless://53a44f0c-a480-4042-802c-92e796ed77c9@196.196.149.13:25661?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=drive-spain.peregrine-sub.net&pbk=6KMo18LYdywJS5XccfIC2cRHxPrJ51MIMOHpqa5MRT4&sid=515609a16c7e755d&spx=%2F#%F0%9F%87%B1%F0%9F%87%BE%20HavenVPN%20%7C%20%D0%9B%D0%B8%D0%B2%D0%B8%D1%8F%20%231
-
-🇪🇸 Испания
-vless://1c5bd7a5-319e-47fa-9454-e60e6acb8f39@94.183.195.212:20026?encryption=none&type=tcp&security=reality&fp=firefox&sni=eu124.cdn77.icu&spx=%2F&pbk=EltWI8AOqkN8lMjRycweRRoFRah5hu6xiKtgBmQOdE8#%F0%9F%87%AA%F0%9F%87%B8%20HavenVPN%20%7C%20%D0%98%D1%81%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%20%231
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDUuMTIuMjAyNiAxMToyNiDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 🇫🇮 Финляндия
-vless://f4cc60cb-c1ea-4d83-bdb6-2c8bc16c10df@2.26.74.40:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=luxfin.ddoijtt3.cfd&pbk=6JZYlteYuCTd8wKIr_Vq1Gx0RdHkVaPSbgVn5beK9CI&spx=%2F#%F0%9F%87%AB%F0%9F%87%AE%20HavenVPN%20%7C%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%231
+vless://6f34a071-9a87-000a-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%AB%F0%9F%87%AE%20HavenVPN%20%7C%20%D0%A4%D0%B8%D0%BD%D0%BB%D1%8F%D0%BD%D0%B4%D0%B8%D1%8F%20%231
 
-🇩🇪 Германия
-vless://6dc1bbda-72df-447d-938a-77844dacca47@31.58.177.173:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=qq&sni=hos-1.voxicheck.com&pbk=_p24twNlnUIdoSiWlNoxSlu95PfQAoLIrxKQU4IBsU4&sid=abcd1234&spx=%2F#%F0%9F%87%A9%F0%9F%87%AA%20HavenVPN%20%7C%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%231
+🇪🇪 Эстония
+vless://6f34a071-9a87-0014-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%AA%F0%9F%87%AA%20HavenVPN%20%7C%20%D0%AD%D1%81%D1%82%D0%BE%D0%BD%D0%B8%D1%8F%20%231
+
+🇸🇪 Швеция
+vless://6f34a071-9a87-001e-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%B8%F0%9F%87%AA%20HavenVPN%20%7C%20%D0%A8%D0%B2%D0%B5%D1%86%D0%B8%D1%8F%20%231
+
+🇵🇱 Польша
+vless://6f34a071-9a87-003c-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%B5%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%231
+vless://6f34a071-9a87-03e8-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%B5%F0%9F%87%B1%20HavenVPN%20%7C%20%D0%9F%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%232
+
+🇱🇻 Латвия
+vless://6f34a071-9a87-0078-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%B1%F0%9F%87%BB%20HavenVPN%20%7C%20%D0%9B%D0%B0%D1%82%D0%B2%D0%B8%D1%8F%20%231
+
+🇺🇦 Украина
+vless://6f34a071-9a87-0082-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%BA%F0%9F%87%A6%20HavenVPN%20%7C%20%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0%20%231
+
+🇱🇺 Люксембург
+vless://6f34a071-9a87-0320-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%B1%F0%9F%87%BA%20HavenVPN%20%7C%20%D0%9B%D1%8E%D0%BA%D1%81%D0%B5%D0%BC%D0%B1%D1%83%D1%80%D0%B3%20%231
 
 🇹🇷 Турция
-vless://73175e2e-7557-4742-a0b3-acd4f9758bf7@195.209.222.248:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&fp=firefox&sni=tr.festroku.online&pbk=0e6V5pgdfFkoQLF5UUCOpEczJgHP_m0Pv1gnHYysq24&sid=1b2553f944d5e4d1&spx=%2F#%F0%9F%87%B9%F0%9F%87%B7%20HavenVPN%20%7C%20%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F%20%231
+vless://6f34a071-9a87-0460-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%B9%F0%9F%87%B7%20HavenVPN%20%7C%20%D0%A2%D1%83%D1%80%D1%86%D0%B8%D1%8F%20%231
+
+🇩🇪 Германия
+vless://6f34a071-9a87-0028-b01a-4b5a5c95e552@139.100.213.31:443?encryption=none&type=ws&security=tls&sni=shmyak-game.com&host=shmyak-game.com&path=%2Fws-d3dce97ffc67ffae781a6122#%F0%9F%87%A9%F0%9F%87%AA%20HavenVPN%20%7C%20%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%231
