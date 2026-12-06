@@ -1,83 +1,92 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce: base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDYuMTIuMjAyNiAxOjA2INCc0KHQmgogICAgINC/0LXRgNC10LQg0L/QvtC00LrQu9GO0YfQtdC90LjQtdC8INC/0YDQvtCy0LXRgNGP0LnRgtC1INC/0LjQvdCzIC0g4o+x77iPIAogICAgICAgICAgICDQvdC1INGA0LDQsdC+0YLQsNC10YI/INC+0LHQvdC+0LLQuNGC0LUgLSDwn5SE77iPCiAgICAgICAgICAgICDRgtCzINC60LDQvdCw0LsgQGhpZGRlbndpa2lwZWRpYQ==
+#announce: base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDYuMTIuMjAyNiA3OjEwINCc0KHQmgogICAgINC/0LXRgNC10LQg0L/QvtC00LrQu9GO0YfQtdC90LjQtdC8INC/0YDQvtCy0LXRgNGP0LnRgtC1INC/0LjQvdCzIC0g4o+x77iPIAogICAgICAgICAgICDQvdC1INGA0LDQsdC+0YLQsNC10YI/INC+0LHQvdC+0LLQuNGC0LUgLSDwn5SE77iPCiAgICAgICAgICAgICDRgtCzINC60LDQvdCw0LsgQGhpZGRlbndpa2lwZWRpYQ==
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор",
-  "log": {
-    "loglevel": "warning"
-  },
-  "dns": {
-    "queryStrategy": "UseIPv4",
-    "servers": [
-      "1.1.1.1",
-      "8.8.8.8"
-    ]
-  },
+  "log": { "loglevel": "warning" },
+  "dns": { "queryStrategy": "UseIPv4", "servers": ["1.1.1.1", "8.8.8.8"] },
   "inbounds": [
     {
       "listen": "127.0.0.1",
       "port": 10808,
       "protocol": "socks",
-      "settings": {
-        "auth": "noauth",
-        "udp": true
-      },
-      "sniffing": {
-        "enabled": true,
-        "destOverride": [
-          "http",
-          "tls",
-          "quic"
-        ]
-      },
+      "settings": { "auth": "noauth", "udp": true },
+      "sniffing": { "enabled": true, "destOverride": ["http", "tls", "quic"] },
       "tag": "socks"
     }
   ],
   "outbounds": [
     {
       "protocol": "vless",
-      "tag": "proxy-fi1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "139.100.213.31",
-            "port": 443,
-            "users": [
-              {
-                "id": "6f34a071-9a87-000a-b01a-4b5a5c95e552",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
-        }
-      }
-    },
-    {
-      "protocol": "vless",
       "tag": "proxy-ee1",
       "settings": {
         "vnext": [
           {
-            "address": "139.100.213.31",
-            "port": 443,
+            "address": "89.223.6.106",
+            "port": 8443,
             "users": [
               {
-                "id": "6f34a071-9a87-0014-b01a-4b5a5c95e552",
+                "id": "e2ea4e27-3497-4174-a085-734d6473f2f2",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "storage.yandexcloud.net",
+          "publicKey": "5ynvJNBVMO6X86JtXfa1eelKE9dQh9q9693X1rA23wo",
+          "shortId": "026cb5f83f28c41b"
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-fi2",
+      "settings": {
+        "vnext": [
+          {
+            "address": "179.254.190.38",
+            "port": 4249,
+            "users": [
+              {
+                "id": "9183c192-79e8-4333-a552-000caaa1e0a9",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "swe.serverstats.ru",
+          "publicKey": "J5ITJbg5FQFembAfkogKHHQB6DigsFXQxK7xu-QMWUs",
+          "shortId": "a20d3ed244c76426"
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-no1",
+      "settings": {
+        "vnext": [
+          {
+            "address": "no.amplik.net",
+            "port": 8443,
+            "users": [
+              {
+                "id": "702d73b6-db80-436b-bd7f-69c820b24089",
                 "encryption": "none"
               }
             ]
@@ -85,30 +94,104 @@
         ]
       },
       "streamSettings": {
-        "network": "ws",
+        "network": "grpc",
         "security": "tls",
         "tlsSettings": {
-          "serverName": "shmyak-game.com"
+          "alpn": ["h2", "http/1.1"],
+          "fingerprint": "firefox",
+          "serverName": "no.amplik.net"
         },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
+        "grpcSettings": {
+          "authority": "no.amplik.net",
+          "serviceName": "grpc"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "delays": ["0"],
+                "lengths": ["6-12", "40-80", "20-50"],
+                "packets": "tlshello",
+                "maxSplit": "12-20"
+              }
+            },
+            {
+              "type": "fragment",
+              "settings": {
+                "delays": ["1"],
+                "lengths": ["80-140", "5-15"],
+                "packets": "1-1",
+                "maxSplit": "6-10"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "vless",
+      "tag": "proxy-bs1",
+      "settings": {
+        "vnext": [
+          {
+            "address": "yacdn4.omgcloud.ru",
+            "port": 443,
+            "users": [
+              {
+                "id": "b4887bab-f981-43d3-8d74-43390cc7bc10",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "alpn": ["http/1.1", "h2"],
+          "fingerprint": "edge",
+          "serverName": "yacdn4.omgcloud.ru"
+        },
+        "xhttpSettings": {
+          "mode": "packet-up",
+          "path": "/api/v2/sync",
+          "extra": {
+            "hKeepAlivePeriod": 30,
+            "scMaxPosts": 100,
+            "hMaxRequestTimes": "600-900",
+            "hMaxReusableSecs": 1800,
+            "noSSEHeader": false,
+            "scMaxBufferedPosts": 60,
+            "scMaxConcurrentPosts": 1,
+            "scMaxEachPostBytes": "1024-8192",
+            "scMinPostsIntervalMs": "60-75",
+            "scStreamUpServerSecs": "75-210",
+            "xPaddingBytes": "0-0",
+            "uplinkDataKey": "X-Upload",
+            "uplinkDataPlacement": "header",
+            "uplinkHTTPMethod": "GET",
+            "xPaddingHeader": "X-Cache",
+            "xPaddingKey": "_dc",
+            "xPaddingMethod": "tokenish",
+            "xPaddingObfsMode": true,
+            "xPaddingPlacement": "queryInHeader"
           }
         }
       }
     },
     {
       "protocol": "vless",
-      "tag": "proxy-se1",
+      "tag": "proxy-bs2",
       "settings": {
         "vnext": [
           {
-            "address": "139.100.213.31",
-            "port": 443,
+            "address": "sw.agm-network.top",
+            "port": 54045,
             "users": [
               {
-                "id": "6f34a071-9a87-001e-b01a-4b5a5c95e552",
+                "id": "9c0f1f4f-ad93-4ea8-81f8-5dc85af19b1a",
                 "encryption": "none"
               }
             ]
@@ -116,61 +199,60 @@
         ]
       },
       "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
+        "network": "xhttp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "family-dns.quad9.net",
+          "publicKey": "dFinKSOKRMI9-bKY6imblY-Hks53H8ZXv5BnTomYdiU",
+          "shortId": "f190"
         },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
+        "xhttpSettings": {
+          "mode": "auto",
+          "path": "/media/video"
         }
       }
     },
     {
       "protocol": "vless",
-      "tag": "proxy-pl1",
+      "tag": "proxy-bs3",
       "settings": {
         "vnext": [
           {
-            "address": "139.100.213.31",
-            "port": 443,
+            "address": "fr1.hys.braidx.tech",
+            "port": 2443,
             "users": [
               {
-                "id": "6f34a071-9a87-003c-b01a-4b5a5c95e552",
-                "encryption": "none"
+                "id": "9f0831c9-913f-42b4-aa6b-fe0cd728a152",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "fingerprint": "chrome",
+          "serverName": "fr1.hys.braidx.tech",
+          "publicKey": "GIdUDm_mdepVu66icsn97L4ZTe5DAIMY7LMDHFLDi28",
+          "shortId": "f9d30e73ee32e6fa"
         }
       }
     },
     {
       "protocol": "vless",
-      "tag": "proxy-pl2",
+      "tag": "proxy-bs4",
       "settings": {
         "vnext": [
           {
-            "address": "139.100.213.31",
-            "port": 443,
+            "address": "194.55.239.57",
+            "port": 666,
             "users": [
               {
-                "id": "6f34a071-9a87-03e8-b01a-4b5a5c95e552",
+                "id": "4a6001ed-9a73-4d1d-8f1a-b62ee7c7b625",
                 "encryption": "none"
               }
             ]
@@ -178,182 +260,43 @@
         ]
       },
       "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
+        "network": "grpc",
+        "security": "reality",
+        "grpcSettings": {
+          "serviceName": "grpc"
         },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "proxy-lv1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "139.100.213.31",
-            "port": 443,
-            "users": [
-              {
-                "id": "6f34a071-9a87-0078-b01a-4b5a5c95e552",
-                "encryption": "none"
+        "realitySettings": {
+          "fingerprint": "firefox",
+          "serverName": "max.ru",
+          "publicKey": "E_j9qer8VG87fYf6T-mySq01RcBdmhtMI_2h0powPnM",
+          "shortId": "2a2935ca1daefcde"
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "delays": ["0"],
+                "lengths": ["6-12", "40-80", "20-50"],
+                "packets": "tlshello",
+                "maxSplit": "12-20"
               }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "proxy-ua1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "139.100.213.31",
-            "port": 443,
-            "users": [
-              {
-                "id": "6f34a071-9a87-0082-b01a-4b5a5c95e552",
-                "encryption": "none"
+            },
+            {
+              "type": "fragment",
+              "settings": {
+                "delays": ["1"],
+                "lengths": ["80-140", "5-15"],
+                "packets": "1-1",
+                "maxSplit": "6-10"
               }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
+            }
+          ]
         }
       }
     },
-    {
-      "protocol": "vless",
-      "tag": "proxy-lu1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "139.100.213.31",
-            "port": 443,
-            "users": [
-              {
-                "id": "6f34a071-9a87-0320-b01a-4b5a5c95e552",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "proxy-tr1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "139.100.213.31",
-            "port": 443,
-            "users": [
-              {
-                "id": "6f34a071-9a87-0460-b01a-4b5a5c95e552",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "proxy-de1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "139.100.213.31",
-            "port": 443,
-            "users": [
-              {
-                "id": "6f34a071-9a87-0028-b01a-4b5a5c95e552",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "shmyak-game.com"
-        },
-        "wsSettings": {
-          "path": "/ws-d3dce97ffc67ffae781a6122",
-          "headers": {
-            "Host": "shmyak-game.com"
-          }
-        }
-      }
-    },
-    {
-      "protocol": "freedom",
-      "tag": "direct"
-    },
-    {
-      "protocol": "blackhole",
-      "tag": "block"
-    }
+    { "protocol": "freedom", "tag": "direct" },
+    { "protocol": "blackhole", "tag": "block" }
   ],
   "routing": {
     "domainStrategy": "IPIfNonMatch",
@@ -361,50 +304,32 @@
       {
         "tag": "BALANCER",
         "selector": [
-          "proxy-fi1",
           "proxy-ee1",
-          "proxy-se1",
-          "proxy-pl1",
-          "proxy-pl2",
-          "proxy-lv1",
-          "proxy-ua1",
-          "proxy-lu1",
-          "proxy-tr1",
-          "proxy-de1"
+          "proxy-fi2",
+          "proxy-no1",
+          "proxy-bs1",
+          "proxy-bs2",
+          "proxy-bs3",
+          "proxy-bs4"
         ],
         "fallbackTag": "direct",
-        "strategy": {
-          "type": "leastPing"
-        }
+        "strategy": { "type": "leastPing" }
       }
     ],
     "rules": [
-      {
-        "type": "field",
-        "network": "tcp,udp",
-        "balancerTag": "BALANCER"
-      },
-      {
-        "type": "field",
-        "ip": [
-          "geoip:private"
-        ],
-        "outboundTag": "direct"
-      }
+      { "type": "field", "network": "tcp,udp", "balancerTag": "BALANCER" },
+      { "type": "field", "ip": ["geoip:private"], "outboundTag": "direct" }
     ]
   },
   "burstObservatory": {
     "subjectSelector": [
-      "proxy-fi1",
       "proxy-ee1",
-      "proxy-se1",
-      "proxy-pl1",
-      "proxy-pl2",
-      "proxy-lv1",
-      "proxy-ua1",
-      "proxy-lu1",
-      "proxy-tr1",
-      "proxy-de1"
+      "proxy-fi2",
+      "proxy-no1",
+      "proxy-bs1",
+      "proxy-bs2",
+      "proxy-bs3",
+      "proxy-bs4"
     ],
     "pingConfig": {
       "destination": "http://gstatic.com",
