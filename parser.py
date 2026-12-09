@@ -16,10 +16,11 @@ TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
 LIMIT_PER_COUNTRY = 3
 
 SOURCE_URLS = [
-    "https://github.com",
+    "https://raw." + "https://githubusercontent.com",
 ]
 
 COUNTRIES = {
+    "Белые списки": {"flag": "🇷🇺", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел"]},
     "Германия": {"flag": "🇩🇪", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
     "Польша": {"flag": "🇵🇱", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Финляндия": {"flag": "🇫🇮", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
@@ -33,6 +34,9 @@ COUNTRIES = {
 
 HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
 
+def gh_api_url(filename: str) -> str:
+    return "https://api." + f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{filename}"
+
 def detect_country(name: str) -> str | None:
     nl = name.lower()
     for country, info in COUNTRIES.items():
@@ -40,8 +44,19 @@ def detect_country(name: str) -> str | None:
             return country
     return None
 
-def decode_any(text: str) -> list[str]:
-    text = text.strip()
+def split_headers_and_body(raw_text: str) -> tuple[list[str], str]:
+    headers_list, body_lines, started = [], [], False
+    for line in raw_text.splitlines():
+        if not started and line.strip().startswith("#"):
+            if not line.strip().startswith("#announce:"):
+                headers_list.append(line)
+        else:
+            started = True
+            body_lines.append(line)
+    return headers_list, "\n".join(body_lines).strip()
+
+def decode_links(body_text: str) -> list[str]:
+    text = body_text.strip()
     if not text:
         return []
     if "://" not in text:
@@ -50,12 +65,19 @@ def decode_any(text: str) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip() and not line.strip().startswith("#")]
 
 def get_github_file(filename: str) -> tuple[str, str | None]:
-    url = f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{filename}"
-    resp = requests.get(url, headers=HEADERS, timeout=10)
+    resp = requests.get(gh_api_url(filename), headers=HEADERS, timeout=10)
     if resp.status_code == 200:
         data = resp.json()
         return base64.b64decode(data["content"]).decode("utf-8", errors="ignore"), data["sha"]
     return "", None
+
+def put_github_file(filename: str, text_content: str, sha: str | None, msg: str) -> bool:
+    encoded = base64.b64encode(text_content.encode("utf-8")).decode("utf-8")
+    payload = {"message": msg, "content": encoded}
+    if sha:
+        payload["sha"] = sha
+    resp = requests.put(gh_api_url(filename), headers=HEADERS, json=payload, timeout=15)
+    return resp.status_code in (200, 201)
 
 def link_to_xray_outbound(link: str, tag: str) -> dict | None:
     p = urllib.parse.urlparse(link)
@@ -74,6 +96,7 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
 
     net, sec = q.get("type", "tcp"), q.get("security", "none")
     stream = {"network": net, "security": sec}
+
     if sec == "tls":
         stream["tlsSettings"] = {"serverName": q.get("sni", p.hostname), "fingerprint": q.get("fp", "chrome"), "allowInsecure": False}
     elif sec == "reality":
@@ -83,6 +106,8 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
         stream["wsSettings"] = {"path": q.get("path", "/"), "headers": {"Host": q.get("host", q.get("sni", p.hostname))}}
     elif net == "grpc":
         stream["grpcSettings"] = {"serviceName": q.get("serviceName", "")}
+    elif net == "xhttp":
+        stream["xhttpSettings"] = {"path": q.get("path", "/"), "host": q.get("host", q.get("sni", p.hostname)), "mode": q.get("mode", "auto")}
 
     return {"tag": tag, "protocol": p.scheme, "settings": settings, "streamSettings": stream}
 
@@ -96,11 +121,12 @@ def build_announce_header() -> str:
     )
     return "#announce:  base64: " + base64.b64encode(announce_text.encode("utf-8")).decode("utf-8")
 
-def send_telegram_report(country_counts: dict[str, int], manual_count: int):
+def send_telegram_report(country_counts: dict[str, int], total_count: int):
     if not TG_BOT_TOKEN or not TG_CHANNEL_ID:
         return
     sorted_c = sorted([(c, cnt) for c, cnt in country_counts.items() if cnt > 0], key=lambda x: x[1], reverse=True)
     countries_block = "\n".join(f"{COUNTRIES[c]['flag']} {c} — {cnt}" for c, cnt in sorted_c)
+    donate_url = "https://pay." + "cloudtips.ru/p/5d840674"
 
     msg = (
         "<b>HAVEN · ОБНОВЛЕНИЕ</b>\n\n"
@@ -109,13 +135,13 @@ def send_telegram_report(country_counts: dict[str, int], manual_count: int):
         f"{countries_block}\n\n"
         "— Статус —\n"
         "Белые списки: обновил\n"
-        f"Доступно сейчас: {manual_count} шт.\n\n"
+        f"Доступно сейчас: {total_count} шт.\n\n"
         "Обновите подписку, чтобы получить актуальные конфигурации.\n\n"
         "<blockquote>"
         "Наш бот в котором можно получить подписки\n"
         "@HavenVPNrobot\n\n"
         "Поддержать проект донатом\n"
-        "https://cloudtips.ru"
+        f"{donate_url}\n\n"
         "Поддержать криптой (Tonkeeper)\n"
         "<code>UQCU_NLnOAZOVdjVMQWQISjjjG2xxvuNP</code>"
         "</blockquote>\n"
@@ -123,41 +149,38 @@ def send_telegram_report(country_counts: dict[str, int], manual_count: int):
         "❤️ имба   🗿 норм\n"
         "👎 ужасно"
     )
-    tg_url = f"https://telegram.org{TG_BOT_TOKEN}/sendMessage"
+    tg_url = "https://api." + f"telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
     requests.post(tg_url, json={"chat_id": TG_CHANNEL_ID, "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
 
-def update_subscription():
+def update_subscriptions():
+    manual_raw, manual_sha = get_github_file(MANUAL_FILE)
     auto_raw, auto_sha = get_github_file(AUTO_FILE)
     if not auto_raw:
+        print("Не удалось загрузить HavenAuto")
         return
 
-    headers_list, json_lines, started = [], [], False
-    for line in auto_raw.splitlines():
-        if not started and line.strip().startswith("#"):
-            if not line.strip().startswith("#announce:"):
-                headers_list.append(line)
-        else:
-            started = True
-            json_lines.append(line)
+    manual_headers, manual_body = split_headers_and_body(manual_raw)
+    auto_headers, auto_body = split_headers_and_body(auto_raw)
+    xray_config = json.loads(auto_body)
 
-    xray_config = json.loads("\n".join(json_lines))
-    manual_raw, _ = get_github_file(MANUAL_FILE)
-    manual_links = decode_any(manual_raw)
-    all_links = list(manual_links)
+    existing_links = decode_links(manual_body)
+    vip_links = [l for l in existing_links if "vip" in urllib.parse.unquote(l).lower()]
+    all_links = list(vip_links)
 
     for url in SOURCE_URLS:
         try:
-            r = requests.get(url, timeout=10)
+            r = requests.get(url, timeout=15)
             r.raise_for_status()
-            all_links.extend(decode_any(r.text))
-        except Exception:
-            continue
+            all_links.extend(decode_links(r.text))
+        except Exception as e:
+            print(f"Ошибка загрузки {url}: {e}")
 
-    seen, counts, outbounds, tags, idx = set(), {c: 0 for c in COUNTRIES}, [], [], 1
+    seen, counts, outbounds, tags, ready_links, idx = set(), {c: 0 for c in COUNTRIES}, [], [], [], 1
+
     for link in all_links:
         if all(c >= LIMIT_PER_COUNTRY for c in counts.values()):
             break
-        if not link.startswith(("vless://", "trojan://")):
+        if not link.startswith(("vless://", "trojan://", "hysteria2://")):
             continue
         base_part, name_enc = link.split("#", 1) if "#" in link else (link, "")
         if base_part in seen:
@@ -165,34 +188,46 @@ def update_subscription():
         country = detect_country(urllib.parse.unquote(name_enc))
         if not country or counts[country] >= LIMIT_PER_COUNTRY:
             continue
-        tag = f"HavenVPN | {country} #{idx}"
+
+        if country == "Белые списки":
+            tag = f"HavenVPN | 🇷🇺 Белые списки #{idx}"
+        else:
+            tag = f"HavenVPN | {country} #{idx}"
+
+        seen.add(base_part)
+        counts[country] += 1
+        ready_links.append(f"{base_part}#{urllib.parse.quote(tag)}")
+
         ob = link_to_xray_outbound(link, tag)
         if ob:
-            seen.add(base_part)
-            counts[country] += 1
             outbounds.append(ob)
             tags.append(tag)
-            idx += 1
+        idx += 1
 
-    if not outbounds:
+    if not ready_links:
+        print("Подходящих ключей не найдено.")
         return
 
-    headers_list.append(build_announce_header())
+    announce_line = build_announce_header()
+
+    manual_headers.append(announce_line)
+    new_manual_text = "\n".join(manual_headers) + "\n\n" + "\n".join(ready_links)
+    ok_manual = put_github_file(MANUAL_FILE, new_manual_text, manual_sha, "Auto-update Haven")
+
+    auto_headers.append(announce_line)
     sys_obs = [ob for ob in xray_config.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     xray_config["outbounds"] = outbounds + sys_obs
-
     if isinstance(xray_config.get("observatory"), dict):
         xray_config["observatory"]["subjectSelector"] = tags
     for b in xray_config.get("routing", {}).get("balancers", []):
         b["selector"] = tags
 
-    final_text = "\n".join(headers_list) + "\n\n" + json.dumps(xray_config, ensure_ascii=False, indent=2)
-    encoded = base64.b64encode(final_text.encode("utf-8")).decode("utf-8")
+    new_auto_text = "\n".join(auto_headers) + "\n\n" + json.dumps(xray_config, ensure_ascii=False, indent=2)
+    ok_auto = put_github_file(AUTO_FILE, new_auto_text, auto_sha, "Auto-update HavenAuto")
 
-    api_url = f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{AUTO_FILE}"
-    res = requests.put(api_url, headers=HEADERS, json={"message": "Auto-update HavenAuto", "content": encoded, "sha": auto_sha})
-    if res.status_code in (200, 201):
-        send_telegram_report(counts, len(manual_links))
+    if ok_manual and ok_auto:
+        print("Обе подписки успешно обновлены!")
+        send_telegram_report(counts, len(ready_links))
 
 if __name__ == "__main__":
-    update_subscription()
+    update_subscriptions()
