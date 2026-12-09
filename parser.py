@@ -16,7 +16,7 @@ TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
 LIMIT_PER_COUNTRY = 3
 
 SOURCE_URLS = [
-    "https://raw." + "https://githubusercontent.com",
+    "https://raw.githubusercontent." + "com/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum",
 ]
 
 COUNTRIES = {
