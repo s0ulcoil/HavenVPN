@@ -220,8 +220,11 @@ def update_subscriptions():
     auto_headers.append(announce_line)
     sys_obs = [ob for ob in xray_config.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     xray_config["outbounds"] = outbounds + sys_obs
-    if isinstance(xray_config.get("observatory"), dict):
-        xray_config["observatory"]["subjectSelector"] = tags
+
+    for obs_key in ("observatory", "burstObservatory"):
+        if isinstance(xray_config.get(obs_key), dict):
+            xray_config[obs_key]["subjectSelector"] = tags
+
     for b in xray_config.get("routing", {}).get("balancers", []):
         b["selector"] = tags
 
