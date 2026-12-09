@@ -15,7 +15,6 @@ TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
 
 LIMIT_PER_COUNTRY = 3
 
-# ВСТАВЬТЕ СЮДА ССЫЛКИ НА ЧУЖИЕ ПОДПИСКИ:
 SOURCE_URLS = [
     "https://github.com/Remiuc0ff/vpn-hiddifycode/raw/refs/heads/main/sigridforum",
 ]
@@ -54,7 +53,7 @@ def decode_any(text: str) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip() and not line.strip().startswith("#")]
 
 def get_github_file(filename: str) -> tuple[str, str | None]:
-    url = "https://" + f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{filename}"
+    url = f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{filename}"
     resp = requests.get(url, headers=HEADERS, timeout=10)
     if resp.status_code == 200:
         data = resp.json()
@@ -133,8 +132,6 @@ def send_telegram_report(country_counts: dict[str, int], manual_count: int):
         for country, count in sorted_countries
     )
 
-    donate_url = "https://" + "pay.cloudtips.ru/p/5d840674"
-
     message_text = (
         "<b>HAVEN · ОБНОВЛЕНИЕ</b>\n\n"
         "Серверы обновлены, добавлены новые локации.\n\n"
@@ -148,7 +145,7 @@ def send_telegram_report(country_counts: dict[str, int], manual_count: int):
         "Наш бот в котором можно получить подписки\n"
         "@HavenVPNrobot\n\n"
         "Поддержать проект донатом\n"
-        f"{donate_url}\n\n"
+        "https://cloudtips.ru"
         "Поддержать криптой (Tonkeeper)\n"
         "<code>UQCU_NLnOAZOVdjVMQWQISjjjG2xxvuNP</code>"
         "</blockquote>\n"
@@ -157,7 +154,7 @@ def send_telegram_report(country_counts: dict[str, int], manual_count: int):
         "👎 ужасно"
     )
 
-    tg_url = "https://" + f"api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
+    tg_url = f"https://telegram.org{TG_BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": TG_CHANNEL_ID,
         "text": message_text,
@@ -254,7 +251,7 @@ def update_subscription():
     final_content = "\n".join(header_lines) + "\n\n" + json.dumps(xray_config, ensure_ascii=False, indent=2)
     encoded_content = base64.b64encode(final_content.encode("utf-8")).decode("utf-8")
 
-    api_url = "https://" + f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{AUTO_FILE}"
+    api_url = f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{AUTO_FILE}"
     payload = {
         "message": "Auto-update HavenAuto",
         "content": encoded_content,
