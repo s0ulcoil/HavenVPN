@@ -180,7 +180,7 @@ def update_subscriptions():
         except Exception as e:
             print(f"Ошибка загрузки {url}: {e}")
 
-    seen, counts, outbounds, tags, ready_links, idx = set(), {c: 0 for c in COUNTRIES}, [], [], [], 1
+    seen, counts, outbounds, tags, ready_links = set(), {c: 0 for c in COUNTRIES}, [], [], []
 
     for link in all_links:
         if all(c >= LIMIT_PER_COUNTRY for c in counts.values()):
@@ -194,20 +194,21 @@ def update_subscriptions():
         if not country or counts[country] >= LIMIT_PER_COUNTRY:
             continue
 
-        if country == "Белые списки":
-            tag = f"HavenVPN | 🇷🇺 Белые списки #{idx}"
-        else:
-            tag = f"HavenVPN | {country} #{idx}"
-
         seen.add(base_part)
         counts[country] += 1
+        num = counts[country]
+
+        if country == "Белые списки":
+            tag = f"HavenVPN | 🇷🇺 Белые списки #{num}"
+        else:
+            tag = f"HavenVPN | {country} #{num}"
+
         ready_links.append(f"{base_part}#{urllib.parse.quote(tag)}")
 
         ob = link_to_xray_outbound(link, tag)
         if ob:
             outbounds.append(ob)
             tags.append(tag)
-        idx += 1
 
     if not ready_links:
         print("Подходящих ключей не найдено.")
