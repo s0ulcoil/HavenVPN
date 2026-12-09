@@ -12,6 +12,7 @@ RAW_HOST = ".".join(["raw", "githubusercontent", "com"])
 API_HOST = ".".join(["api", "github", "com"])
 TG_HOST = ".".join(["api", "telegram", "org"])
 DONATE_HOST = ".".join(["pay", "cloudtips", "ru"])
+PING_HOST = ".".join(["cp", "cloudflare", "com"])
 
 SOURCE_URLS = [f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum"]
 
@@ -167,11 +168,16 @@ def update_subscriptions():
     m_hdr.append(ann)
     ok_m = put_github_file(MANUAL_FILE, "\n".join(m_hdr) + "\n\n" + "\n".join(ready), m_sha, "Auto-update Haven")
     a_hdr.append(ann)
+    cfg["inbounds"] = [{
+        "listen": "127.0.0.1", "port": 10808, "protocol": "socks",
+        "settings": {"accounts": [{"pass": "MlQC5PptQmoR", "user": "happ-socks"}], "auth": "password", "udp": True},
+        "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": True}, "tag": "socks"
+    }]
     sys_obs = [ob for ob in cfg.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     cfg["outbounds"] = obs + sys_obs
     cfg.pop("observatory", None)
     cfg["burstObservatory"] = {
-        "pingConfig": {"destination": "http://" + ".".join(["gstatic", "com"]), "interval": "1m", "sampling": 3, "timeout": "5s"},
+        "pingConfig": {"destination": f"http://{PING_HOST}/generate_204", "interval": "1m", "sampling": 3, "timeout": "5s"},
         "subjectSelector": tags
     }
     for b in cfg.get("routing", {}).get("balancers", []):
