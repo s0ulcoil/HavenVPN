@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce: base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDkuMTIuMjAyNiAxNzozMSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMDkuMTIuMjAyNiAyMzoyMSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор ",
@@ -37,16 +37,16 @@
   ],
   "outbounds": [
     {
+      "tag": "HavenVPN | Эстония #1",
       "protocol": "vless",
-      "tag": "nl1",
       "settings": {
         "vnext": [
           {
-            "address": "api-netherlands.peregrine-sub.net",
-            "port": 25497,
+            "address": "87.251.19.160",
+            "port": 2053,
             "users": [
               {
-                "id": "53a44f0c-a480-4042-802c-92e796ed77c9",
+                "id": "d15522ca-4673-47a8-8b05-fdbb00cc2ab1",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -58,149 +58,55 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
+          "serverName": "ee-nts.meltun.org",
           "fingerprint": "firefox",
-          "serverName": "api-netherlands.peregrine-sub.net",
-          "publicKey": "M3cW3uVtrRj74OwV9utDH4GtkPOFYTplPZvON6zTlno",
-          "shortId": "cf26ac9caceaca85",
+          "publicKey": "nLt7RwTvG21aZ04YygKD1cmE-wRTmS30EtDLmmqYvQk",
+          "shortId": "",
           "spiderX": "/"
         }
       }
     },
     {
+      "tag": "HavenVPN | Эстония #2",
       "protocol": "vless",
-      "tag": "ee1",
       "settings": {
         "vnext": [
           {
-            "address": "api.b00b1.static-pulse.uk",
+            "address": "ee-nts.meltun.org",
+            "port": 2053,
+            "users": [
+              {
+                "id": "d15522ca-4673-47a8-8b05-fdbb00cc2ab1",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "ee-nts.meltun.org",
+          "fingerprint": "firefox",
+          "publicKey": "nLt7RwTvG21aZ04YygKD1cmE-wRTmS30EtDLmmqYvQk",
+          "shortId": "",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Эстония #3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "31.77.138.35",
             "port": 443,
-            "users": [
-              {
-                "id": "2f41268c-bbfd-42bf-9888-a591d08c6638",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "api.b00b1.static-pulse.uk",
-          "publicKey": "2zlxDexIJMc3vHGkQPMZ6v1fCH9mFRINMlV0o1_Y9nU",
-          "shortId": "558cc4bd033ec30b",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "ee2",
-      "settings": {
-        "vnext": [
-          {
-            "address": "ee.minonvpn.com",
-            "port": 8444,
-            "users": [
-              {
-                "id": "c88aef5e-f53f-49e8-967e-dae4f4647eb2",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "xhttp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "ee.minonvpn.com",
-          "publicKey": "yO9rBxM3uxwtsTK9D50bxD4RfNvKIiVivQQpxwUZVRw",
-          "shortId": "fa4d8189a533426b"
-        },
-        "xhttpSettings": {
-          "mode": "auto",
-          "path": "/-WvWvu3gqAxUlwuItpDopJav"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "de1",
-      "settings": {
-        "vnext": [
-          {
-            "address": "drive-germany.peregrine-sub.net",
-            "port": 25534,
-            "users": [
-              {
-                "id": "53a44f0c-a480-4042-802c-92e796ed77c9",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "drive-germany.peregrine-sub.net",
-          "publicKey": "tNmq69p6JX3oCQ7elt29-My1HQVuoMo1TikbDIjWhDs",
-          "shortId": "115d5661e69741c5",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "de2",
-      "settings": {
-        "vnext": [
-          {
-            "address": "48.102.179.113",
-            "port": 8443,
             "users": [
               {
                 "id": "cc2ab5b7-aca2-42a8-a537-f74ee7cb85e0",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "grpc",
-        "security": "reality",
-        "grpcSettings": {
-          "serviceName": "vless-grpc-reality"
-        },
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "tihiy-sad.duckdns.org",
-          "publicKey": "c8P7ATBznmVjDbUXWWtu88IoZxD4dewpAkwFOWOBnhE",
-          "shortId": "abbd42f82ae44364",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "de3",
-      "settings": {
-        "vnext": [
-          {
-            "address": "185.126.67.23",
-            "port": 443,
-            "users": [
-              {
-                "id": "06285b43-b428-4512-9e49-715154406d4a",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -212,25 +118,25 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
+          "serverName": "severny-bloknot.duckdns.org",
           "fingerprint": "firefox",
-          "serverName": "de.ultrafastcloud.msemse.ru",
-          "publicKey": "7OJRfg7ziORdZcaKy-2NwWQ2euoWxi4hFl3buDUW4io",
-          "shortId": "4e9596da6fca2aa2",
+          "publicKey": "8of92jen8xMmvmZgFwejw0DxItEn5VunAmsew3fSt2M",
+          "shortId": "d26c81fc19da1145",
           "spiderX": "/"
         }
       }
     },
     {
+      "tag": "HavenVPN | Нидерланды #4",
       "protocol": "vless",
-      "tag": "se1",
       "settings": {
         "vnext": [
           {
-            "address": "187.54.13.77",
-            "port": 443,
+            "address": "195.110.15.10",
+            "port": 43000,
             "users": [
               {
-                "id": "d26d09c1-0ac1-4aa5-9ef8-688ba2edb8ae",
+                "id": "5f7427ce-a582-4413-aeb0-988f31469717",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -242,170 +148,27 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "se01.static-s3.org",
-          "publicKey": "Ah92GPz7DePQhzVy1wMpB2i7I-ONOHmFI8tmgs9Bvzw",
-          "shortId": "4ed692757445e6ab",
+          "serverName": "195.110.15.10",
+          "fingerprint": "chrome",
+          "publicKey": "QGZ1is6XHOWhjQahU6NgNTh3WRL7rfmDm4pgHuSLQCk",
+          "shortId": "aae3305d",
           "spiderX": "/"
         }
       }
     },
     {
-      "protocol": "hysteria",
-      "tag": "pl1",
-      "settings": {
-        "address": "81.177.219.15",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "hysteriaSettings": {
-          "auth": "c5281566-08ae-0001-9e0e-bb6572ac67bf",
-          "version": 2
-        },
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "nrevoozbupcondsrbc.fcloudservices.site",
-          "pinnedPeerCertSha256": "ca101010ed92e3ac232829a78aa9365ca5b60aff7ecbd0d4caf0cfcfc86dc0cb"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "pl2",
-      "settings": {
-        "address": "81.177.219.19",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "hysteriaSettings": {
-          "auth": "4e5459d2-53f9-0001-975e-82f57e4e061a",
-          "version": 2
-        },
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "lglhxmimbuedtcpovu.fcloudservices.site",
-          "pinnedPeerCertSha256": "0c06aea607031d4bc63633660abb35b8789a3d51f07d12db3004ec43654a7dfe"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "pl3",
-      "settings": {
-        "address": "81.177.219.19",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "hysteriaSettings": {
-          "auth": "5ac05200-639f-0001-a1a6-1d34e6da934c",
-          "version": 2
-        },
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "lglhxmimbuedtcpovu.fcloudservices.site",
-          "pinnedPeerCertSha256": "0c06aea607031d4bc63633660abb35b8789a3d51f07d12db3004ec43654a7dfe"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "fi1",
-      "settings": {
-        "address": "81.177.219.15",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "hysteriaSettings": {
-          "auth": "66b56891-32fd-0001-9907-e9f9003dd191",
-          "version": 2
-        },
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "nrevoozbupcondsrbc.fcloudservices.site",
-          "pinnedPeerCertSha256": "ca101010ed92e3ac232829a78aa9365ca5b60aff7ecbd0d4caf0cfcfc86dc0cb"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "fi2",
-      "settings": {
-        "address": "81.177.219.19",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "hysteriaSettings": {
-          "auth": "0d09ea16-0875-0001-a55c-9a537f1101a4",
-          "version": 2
-        },
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "lglhxmimbuedtcpovu.fcloudservices.site",
-          "pinnedPeerCertSha256": "0c06aea607031d4bc63633660abb35b8789a3d51f07d12db3004ec43654a7dfe"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "fi3",
-      "settings": {
-        "address": "81.177.219.19",
-        "port": 443,
-        "version": 2
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "hysteriaSettings": {
-          "auth": "905c967f-9e24-0001-8d02-736a1ddf0a61",
-          "version": 2
-        },
-        "tlsSettings": {
-          "alpn": [
-            "h3"
-          ],
-          "serverName": "lglhxmimbuedtcpovu.fcloudservices.site",
-          "pinnedPeerCertSha256": "0c06aea607031d4bc63633660abb35b8789a3d51f07d12db3004ec43654a7dfe"
-        }
-      }
-    },
-    {
+      "tag": "HavenVPN | Нидерланды #5",
       "protocol": "vless",
-      "tag": "gb1",
       "settings": {
         "vnext": [
           {
-            "address": "gb.offertube.space",
-            "port": 443,
+            "address": "178.18.158.70",
+            "port": 43000,
             "users": [
               {
-                "id": "fcf6d83c-e8a0-4afa-ac4a-0e2109f7f241",
-                "encryption": "none"
+                "id": "ee544a6a-3a13-4822-907a-1f48e6d86370",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
               }
             ]
           }
@@ -415,17 +178,17 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
+          "serverName": "178.18.158.70",
           "fingerprint": "firefox",
-          "serverName": "www.yahoo.com",
-          "publicKey": "uVwRV31gpiGSl0EpHof_vtK8HW0I2K6Cd_DTBDfjrGQ",
-          "shortId": "cd02457b7409923f",
+          "publicKey": "SeEHqjSyDNvAQFI4vUBLwqOB2-tXJNVZfJJcZTgDMFg",
+          "shortId": "98303b8f",
           "spiderX": "/"
         }
       }
     },
     {
+      "tag": "HavenVPN | Нидерланды #6",
       "protocol": "vless",
-      "tag": "bs1",
       "settings": {
         "vnext": [
           {
@@ -445,8 +208,8 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
-          "fingerprint": "firefox",
           "serverName": "nl-globalcdn.msemse.ru",
+          "fingerprint": "firefox",
           "publicKey": "uFBRHtAheJie6q5FT2yUwIPslSOBwoZb9uZzsolSKTE",
           "shortId": "c68cb2aa8432aeb8",
           "spiderX": "/"
@@ -454,136 +217,16 @@
       }
     },
     {
+      "tag": "HavenVPN | Германия #7",
       "protocol": "vless",
-      "tag": "bs2",
       "settings": {
         "vnext": [
           {
-            "address": "de2.hys.braidx.tech",
-            "port": 443,
+            "address": "62.238.72.172",
+            "port": 4002,
             "users": [
               {
-                "id": "0d937ecd-e91e-441e-b7f1-fd42dbfb8009",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "edge",
-          "serverName": "de2.hys.braidx.tech",
-          "publicKey": "gMkxxxFo7F0gLBe93tRyfDKFSH0YlfTFPd7X-fHfJ1s",
-          "shortId": "abcded1950c35dcc",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "bs3",
-      "settings": {
-        "vnext": [
-          {
-            "address": "160.5.217.197",
-            "port": 5011,
-            "users": [
-              {
-                "id": "fe16bb96-9059-459d-b33f-8d3b23f450dc",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "160.5.217.197",
-          "publicKey": "36IF0KYuwpRKHOLsvMiPFilQhF0YCJzfvDm55pifClw",
-          "shortId": "ee36b051e81c3344",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "bs4",
-      "settings": {
-        "vnext": [
-          {
-            "address": "anycast-download.msemse.ru",
-            "port": 9443,
-            "users": [
-              {
-                "id": "06285b43-b428-4512-9e49-715154406d4a",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "firefox",
-          "serverName": "anycast-download.msemse.ru",
-          "publicKey": "HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY",
-          "shortId": "089727d3",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "bs5",
-      "settings": {
-        "vnext": [
-          {
-            "address": "31.128.40.80",
-            "port": 443,
-            "users": [
-              {
-                "id": "0d937ecd-e91e-441e-b7f1-fd42dbfb8009",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "fingerprint": "edge",
-          "serverName": "po2.hys.braidx.tech",
-          "publicKey": "V-cWjK_GZ0PTJ3wnUHgwey_dNWI6_QNXsC9CdmA0mVI",
-          "shortId": "408c85938839e89f",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "protocol": "vless",
-      "tag": "bs6",
-      "settings": {
-        "vnext": [
-          {
-            "address": "cdn432.whitenetwork.cloud",
-            "port": 52831,
-            "users": [
-              {
-                "id": "b67cf14d-f3e0-4afc-b05d-5e9c5608bd06",
+                "id": "2875ddb3-b614-419e-97a4-1fe8f8b08e05",
                 "encryption": "none"
               }
             ]
@@ -591,57 +234,28 @@
         ]
       },
       "streamSettings": {
-        "network": "xhttp",
-        "security": "tls",
-        "tlsSettings": {
-          "alpn": [
-            "h2",
-            "http/1.1"
-          ],
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "tgju.org",
           "fingerprint": "firefox",
-          "serverName": "origin.mtrxnet.click"
-        },
-        "xhttpSettings": {
-          "host": "origin.mtrxnet.click",
-          "mode": "stream-up",
-          "path": "/api/articles/live",
-          "extra": {
-            "headers": {
-              "Accept": "application/vnd.apijson,application/json,text/plain,*/*",
-              "Accept-Language": "ru-RU,ru;q=0.9",
-              "Cache-Control": "no-cache",
-              "Pragma": "no-cache"
-            },
-            "mode": "stream-up",
-            "serverMaxHeaderBytes": 32768,
-            "xPaddingBytes": "48-256",
-            "xPaddingHeader": "X-Rewrite-URL",
-            "xPaddingKey": "q",
-            "xPaddingMethod": "tokenish",
-            "xPaddingObfsMode": true,
-            "xPaddingPlacement": "queryInHeader",
-            "xmux": {
-              "cMaxReuseTimes": "48-128",
-              "hKeepAlivePeriod": 15,
-              "hMaxRequestTimes": "480-960",
-              "hMaxReusableSecs": "900-2400",
-              "maxConcurrency": "12-24"
-            }
-          }
+          "publicKey": "gNJZix6GHGuB246_yD6n0EQQY-6Vb1zXg3ipjnubawE",
+          "shortId": "6d66b2bd572f34fb",
+          "spiderX": "/"
         }
       }
     },
     {
+      "tag": "HavenVPN | Германия #8",
       "protocol": "vless",
-      "tag": "bs7",
       "settings": {
         "vnext": [
           {
-            "address": "135.106.222.120",
+            "address": "de01.stillgrid.net",
             "port": 443,
             "users": [
               {
-                "id": "79a3585e-58d2-49ab-9faa-6bb4ba3bcc01",
+                "id": "696a23e6-12b3-43e6-bdfe-e5c0a9d21242",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -653,11 +267,465 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
-          "fingerprint": "qq",
-          "serverName": "hhcdn.ru",
-          "publicKey": "SfpCUGqBWfg2G4rReZ85g4LIpQg8jUnIn7t1_X_hixg",
-          "shortId": "e39389a00c9e2a2f",
+          "serverName": "de01.stillgrid.net",
+          "fingerprint": "firefox",
+          "publicKey": "qTqup8CcM30uUD6WZItyftJnC_BF7R8HGGTjlWRXHSo",
+          "shortId": "54e6b22bb76580ce",
           "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Германия #9",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "144.31.164.131",
+            "port": 443,
+            "users": [
+              {
+                "id": "8cc52ca2-e621-4db2-b55e-25191e0b9814",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "ger.soulboy.ru",
+          "fingerprint": "qq",
+          "publicKey": "UPvmStz6WaDabe4y2m6tSJqhLcpYGebrAvo7UWCvnTI",
+          "shortId": "6ba7b810",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Великобритания #10",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "50.7.154.82",
+            "port": 443,
+            "users": [
+              {
+                "id": "3fd25ede-2a62-4f5b-998b-94b0f548cb02",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "api.mediasvyaz.cc",
+          "fingerprint": "firefox",
+          "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+          "shortId": "a8",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Великобритания #11",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "50.7.154.82",
+            "port": 443,
+            "users": [
+              {
+                "id": "43285e66-636d-46cb-bd61-99d84b8a211c",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "api.mediasvyaz.cc",
+          "fingerprint": "firefox",
+          "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+          "shortId": "a8",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Польша #12",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "619d4dt.pl12.safetunn.shop",
+            "port": 443,
+            "users": [
+              {
+                "id": "ae727302-8491-4887-b1c5-559cf7e348bf",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "619d4dt.pl12.safetunn.shop",
+          "fingerprint": "firefox",
+          "publicKey": "CXF1K5dmtTlM-8FlEmfwBf8dPAI2LeLiNVSEVbYWID8",
+          "shortId": "3931b14844ada3ca",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Польша #13",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "pl03.stillgrid.net",
+            "port": 44444,
+            "users": [
+              {
+                "id": "696a23e6-12b3-43e6-bdfe-e5c0a9d21242",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "pl03.stillgrid.net",
+          "fingerprint": "firefox",
+          "publicKey": "2vftF-6DBvA_YW5FwiSTWamAvZWwNNFmNHCNoQGYxCE",
+          "shortId": "54e6b22bb76580ce",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Польша #14",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "103.112.70.144",
+            "port": 32812,
+            "users": [
+              {
+                "id": "e12d6313-f094-484d-9bb7-7d232cc2eea3",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "pl2.jetstoreapp.ru",
+          "fingerprint": "firefox",
+          "publicKey": "rQ9qSUUEQCECErU7IKTfEg_EQ1ZSyQUoSxiOLACaJ0E",
+          "shortId": "d43a51d6b0196f97",
+          "spiderX": "/"
+        },
+        "grpcSettings": {
+          "serviceName": "9d0812dacc59"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Финляндия #15",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "luotopolku.mooo.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "d15522ca-4673-47a8-8b05-fdbb00cc2ab1",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "luotopolku.mooo.com",
+          "fingerprint": "firefox",
+          "publicKey": "uc610xVav3aFo020WeOeitgSp-_hecAeCDYRBuNa7Sg",
+          "shortId": "5a8e1a04f3d92b67",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Финляндия #16",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "31.76.103.217",
+            "port": 443,
+            "users": [
+              {
+                "id": "b61a0448-98a3-4244-8aa3-d96fc6f44901",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "fin.srv.hiddenmedia.pw",
+          "fingerprint": "firefox",
+          "publicKey": "T-qDypPpfavzWteKpx1KjpW1USCjkBvNc6mzpRglw00",
+          "shortId": "e496f788cd4b7402",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | Финляндия #17",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "3mcfn.67resserv67.info",
+            "port": 443,
+            "users": [
+              {
+                "id": "5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "3mcfn.67resserv67.info",
+          "fingerprint": "firefox",
+          "publicKey": "cJxVAXEwGJq2WGMgSYzVXxBtHO6iPvl9fAfTP2869Sg",
+          "shortId": "29455a3a790acbd0",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | США #18",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "api.ashfieldatlas.top",
+            "port": 443,
+            "users": [
+              {
+                "id": "43285e66-636d-46cb-bd61-99d84b8a211c",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "api.ashfieldatlas.top",
+          "fingerprint": "firefox",
+          "publicKey": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+          "shortId": "a8",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | США #19",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "80.85.155.172",
+            "port": 41449,
+            "users": [
+              {
+                "id": "3f65c8c2-43e1-4552-89f1-912fa683ad41",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "www.booking.com",
+          "fingerprint": "qq",
+          "publicKey": "EbXSjwJKAI1cmU2TK3af62qS2k58x8Rnct1525c0m1I",
+          "shortId": "e5f60718293a4b5c",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | США #20",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "91.193.19.164",
+            "port": 44444,
+            "users": [
+              {
+                "id": "696a23e6-12b3-43e6-bdfe-e5c0a9d21242",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "us01.stillgrid.net",
+          "fingerprint": "firefox",
+          "publicKey": "2vftF-6DBvA_YW5FwiSTWamAvZWwNNFmNHCNoQGYxCE",
+          "shortId": "54e6b22bb76580ce",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | 🇷🇺 Белые списки #21",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "160.5.218.3",
+            "port": 5011,
+            "users": [
+              {
+                "id": "f1b248c4-5b2b-4046-8efa-394b53cfd683",
+                "encryption": "mlkem768x25519plus.native.0rtt.9VnB9WE4MEhlZjZaFaEBXOmWBOO_WIPM5qcVGNA-ftdPi7OODBBBriyfe4RHiisbxYybufNrs4dUW4miipqZgLBBxah-_UmAJJNlUJG3mLnLwNZJhVXOd-J4wZAFIrdR6MY4p_mDAuVyQ0SPmfctQVG_CMwClZStc8yB4bhg60m59viaUNlECtUpW4V1zkkFU6uBaRmZo4E63nMMemi2cmgs8KVatPublYKzJnOQjFQep4LE7NIgkqGHBHt8bqOG4WoJygOfuTZ21muXLce51uB-M_wU6pxqY0W_uDpWMFt_w6is2ew-vsh34NIRxZc4p9i-BJXBlHbMYDmkTutzOQvFB8QfVpJGWWE5RAUXG8Bt0Tx0-PSNZfUvgJaQC_MoW0GEWJuW4JFcOUBwDmgAtqRM25GRl9c2SZhx11Ez88MDQzNtA7BdLpioQTlZI3jJ2CRBSulXN4QXeAdzrUsXV2AtkLTCA3CjzPF_lqGlvQDHPag36yS-FTJ6aofJ6qQ4k6Kb2lMtUwMMaVEcLZDOgumsLxLNlfRVBcWW4MyBKOUdH5nCsUp09-ulKfV8l4BCqAZt_5prvaqgDyaQlqdGsBGzHhdm2elbYlMxudEw7DB_B-OEtwRn_Hkm8EhkO3VDwpvPGFmSu9hiIAjKmFYfjSuAnyyb25huZpSnlCq5JwmYTHYQ6xSPtYE_QVKdfSbHAvPBAYZei1FV6lcQFWo63sywnWccsgZgc3gUH-G-1Hi3puKatTNF9JZgy-Y-PtvDvGhOqSSGmEcQXzEbQRSD_hzKySAgPrRZ87BcXZsTiANq7pqxmiJIbJqsRZshCuGxKLVHl3dcV6XHpEIHNdyzAtE-r5RIN2OVTeOOW0kvN6wVRgeTgnAv6uNW8NtCJPAU5lVw5cGmVLJqbrUrXpzFUjSn4AtQsOtlu0YcTpo5bnWQbsJZkvjK69gMkHCMv7gUTkx8AKiyxwM2isxijvQTPKtSJQgkh6hjNmpQ1IKDafJU1FMw2lFXqgq7vjuqt8ACejYPMusVS5bF4aKZ6weIeiV0slgGzMiLppDEq1B7hjVsYOa76ebEfCRn4RUyWFvFDJZ8b4WAyhsl4tsLXojL-hAfakBn4EVRDoyzdftPayPPXZK6mtvKN-yvl2wQTCe4gPFQUzm4M6wgNim8wLUAFOg1CkWlR4YQV_O23sNIgZMRH6uKzYCKXMUEVBAhiXShBRKmsEyP8Ka_5YmK_ws4H4C0wPdjhXeAR8RsTQIr6lA2Jfp0FFgLJKV2Qsip_mE0JEiXWlOKScBYG8Q3btnLQ2NW2FfHfJfD7qeAKnSf85mVfCE7Z0kXIxc4EycI5PisiEw1ViCNRudRdKCrwuODf6GMjgFqJ9iYTpmbgTkCjyFcAnOS87FAVwmIT-TIyIoA3bsH9LGXGtZkmuTG31s3aNI7lWjEJkavNEgw3ZmfFljMCppsxxWeMRwXk1IInJYYEpiwo5OK2VtcIRLN6SMvWGmS3YbFkXR6bUyZ07AGa_lc4asdYslJOMpE28FhcDcIYH02n1PHXwpmNjMZYBugNK8eSa0gsoBapsJVFS2avS8",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "160.5.218.3",
+          "fingerprint": "firefox",
+          "publicKey": "90wdYZIkjiIk0Nl6J-asjC7vTtqJfRsoWmCVHSv-xWU",
+          "shortId": "b8d7b1c2ec587f1b",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | 🇷🇺 Белые списки #22",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "95.174.93.149",
+            "port": 443,
+            "users": [
+              {
+                "id": "3412b395-1f52-4762-bc52-95d6feef80b0",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "speedtest.catneuro.su",
+          "fingerprint": "firefox",
+          "publicKey": "Kr76_lSjyLmTCoS0FwHC456MYpT-ydZubeye9kXk13M",
+          "shortId": "76b77802a2f5c06c",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "HavenVPN | 🇷🇺 Белые списки #23",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "37.139.42.179",
+            "port": 443,
+            "users": [
+              {
+                "id": "82a74b8f-761b-43fe-9d9e-ac55b38d8c7d",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "vivozim.vyvoz-musora.cc",
+          "fingerprint": "edge",
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/e8ws",
+          "headers": {
+            "Host": "vivozim.vyvoz-musora.cc"
+          }
         }
       }
     },
@@ -676,27 +744,29 @@
       {
         "tag": "BALANCER",
         "selector": [
-          "nl1",
-          "ee1",
-          "ee2",
-          "de1",
-          "de2",
-          "de3",
-          "se1",
-          "pl1",
-          "pl2",
-          "pl3",
-          "fi1",
-          "fi2",
-          "fi3",
-          "gb1",
-          "bs1",
-          "bs2",
-          "bs3",
-          "bs4",
-          "bs5",
-          "bs6",
-          "bs7"
+          "HavenVPN | Эстония #1",
+          "HavenVPN | Эстония #2",
+          "HavenVPN | Эстония #3",
+          "HavenVPN | Нидерланды #4",
+          "HavenVPN | Нидерланды #5",
+          "HavenVPN | Нидерланды #6",
+          "HavenVPN | Германия #7",
+          "HavenVPN | Германия #8",
+          "HavenVPN | Германия #9",
+          "HavenVPN | Великобритания #10",
+          "HavenVPN | Великобритания #11",
+          "HavenVPN | Польша #12",
+          "HavenVPN | Польша #13",
+          "HavenVPN | Польша #14",
+          "HavenVPN | Финляндия #15",
+          "HavenVPN | Финляндия #16",
+          "HavenVPN | Финляндия #17",
+          "HavenVPN | США #18",
+          "HavenVPN | США #19",
+          "HavenVPN | США #20",
+          "HavenVPN | 🇷🇺 Белые списки #21",
+          "HavenVPN | 🇷🇺 Белые списки #22",
+          "HavenVPN | 🇷🇺 Белые списки #23"
         ],
         "fallbackTag": "direct",
         "strategy": {
