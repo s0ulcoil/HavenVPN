@@ -12,21 +12,20 @@ RAW_HOST = ".".join(["raw", "githubusercontent", "com"])
 API_HOST = ".".join(["api", "github", "com"])
 TG_HOST = ".".join(["api", "telegram", "org"])
 DONATE_HOST = ".".join(["pay", "cloudtips", "ru"])
-PROBE_HOST = ".".join(["www", "gstatic", "com"])
 
 SOURCE_URLS = [f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum"]
 
 COUNTRIES = {
-    "Белые списки": {"flag": "🇷🇺", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел"]},
-    "Германия": {"flag": "🇩🇪", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
-    "Польша": {"flag": "🇵🇱", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
-    "Финляндия": {"flag": "🇫🇮", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
-    "Эстония": {"flag": "🇪🇪", "kw": ["EE", "Estonia", "Tallinn", "🇪🇪"]},
-    "Нидерланды": {"flag": "🇳🇱", "kw": ["NL", "Netherlands", "Amsterdam", "🇳🇱"]},
-    "Швеция": {"flag": "🇸🇪", "kw": ["SE", "Sweden", "Stockholm", "🇸🇪"]},
-    "Великобритания": {"flag": "🇬🇧", "kw": ["GB", "UK", "United Kingdom", "London", "🇬🇧"]},
-    "США": {"flag": "🇺🇸", "kw": ["US", "United States", "USA", "🇺🇸"]},
-    "Турция": {"flag": "🇹🇷", "kw": ["TR", "Turkey", "Istanbul", "🇹🇷"]},
+    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел"]},
+    "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
+    "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
+    "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
+    "Эстония": {"flag": "🇪🇪", "code": "ee", "kw": ["EE", "Estonia", "Tallinn", "🇪🇪"]},
+    "Нидерланды": {"flag": "🇳🇱", "code": "nl", "kw": ["NL", "Netherlands", "Amsterdam", "🇳🇱"]},
+    "Швеция": {"flag": "🇸🇪", "code": "se", "kw": ["SE", "Sweden", "Stockholm", "🇸🇪"]},
+    "Великобритания": {"flag": "🇬🇧", "code": "gb", "kw": ["GB", "UK", "United Kingdom", "London", "🇬🇧"]},
+    "США": {"flag": "🇺🇸", "code": "us", "kw": ["US", "United States", "USA", "🇺🇸"]},
+    "Турция": {"flag": "🇹🇷", "code": "tr", "kw": ["TR", "Turkey", "Istanbul", "🇹🇷"]},
 }
 
 HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
@@ -154,12 +153,14 @@ def update_subscriptions():
             continue
         seen.add(base)
         counts[c] += 1
-        tag = f"HavenVPN | {COUNTRIES[c]['flag']} {c} #{counts[c]}"
-        ready.append(f"{base}#{urllib.parse.quote(tag)}")
-        ob = link_to_xray_outbound(link, tag)
+        num = counts[c]
+        human_name = f"HavenVPN | {COUNTRIES[c]['flag']} {c} #{num}"
+        short_tag = f"{COUNTRIES[c]['code']}{num}"
+        ready.append(f"{base}#{urllib.parse.quote(human_name)}")
+        ob = link_to_xray_outbound(link, short_tag)
         if ob:
             obs.append(ob)
-            tags.append(tag)
+            tags.append(short_tag)
     if not obs:
         return
     ann = build_announce_header()
@@ -168,11 +169,14 @@ def update_subscriptions():
     a_hdr.append(ann)
     sys_obs = [ob for ob in cfg.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     cfg["outbounds"] = obs + sys_obs
-    cfg.pop("burstObservatory", None)
-    cfg["observatory"] = {"subjectSelector": tags, "probeURL": f"https://{PROBE_HOST}/generate_204", "probeInterval": "1m", "enableConcurrency": True}
+    cfg.pop("observatory", None)
+    cfg["burstObservatory"] = {
+        "pingConfig": {"destination": "http://" + ".".join(["gstatic", "com"]), "interval": "1m", "sampling": 3, "timeout": "5s"},
+        "subjectSelector": tags
+    }
     for b in cfg.get("routing", {}).get("balancers", []):
         b["selector"] = tags
-        b.pop("fallbackTag", None)
+        b["fallbackTag"] = "direct"
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
         send_telegram_report(counts, counts["Белые списки"])
