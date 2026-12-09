@@ -126,7 +126,7 @@ def build_announce_header() -> str:
     )
     return "#announce:  base64: " + base64.b64encode(announce_text.encode("utf-8")).decode("utf-8")
 
-def send_telegram_report(country_counts: dict[str, int], total_count: int):
+def send_telegram_report(country_counts: dict[str, int], whitelist_count: int):
     if not TG_BOT_TOKEN or not TG_CHANNEL_ID:
         return
     sorted_c = sorted([(c, cnt) for c, cnt in country_counts.items() if cnt > 0], key=lambda x: x[1], reverse=True)
@@ -140,7 +140,7 @@ def send_telegram_report(country_counts: dict[str, int], total_count: int):
         f"{countries_block}\n\n"
         "— Статус —\n"
         "Белые списки: обновил\n"
-        f"Доступно сейчас: {total_count} шт.\n\n"
+        f"Доступно сейчас: {whitelist_count} шт.\n\n"
         "Обновите подписку, чтобы получить актуальные конфигурации.\n\n"
         "<blockquote>"
         "Наш бот в котором можно получить подписки\n"
@@ -197,11 +197,8 @@ def update_subscriptions():
         seen.add(base_part)
         counts[country] += 1
         num = counts[country]
-
-        if country == "Белые списки":
-            tag = f"HavenVPN | 🇷🇺 Белые списки #{num}"
-        else:
-            tag = f"HavenVPN | {country} #{num}"
+        flag = COUNTRIES[country]["flag"]
+        tag = f"HavenVPN | {flag} {country} #{num}"
 
         ready_links.append(f"{base_part}#{urllib.parse.quote(tag)}")
 
@@ -233,7 +230,7 @@ def update_subscriptions():
 
     if ok_manual and ok_auto:
         print("Обе подписки успешно обновлены!")
-        send_telegram_report(counts, len(ready_links))
+        send_telegram_report(counts, counts["Белые списки"])
 
 if __name__ == "__main__":
     update_subscriptions()
