@@ -16,7 +16,7 @@ TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
 LIMIT_PER_COUNTRY = 3
 
 SOURCE_URLS = [
-    "https://raw.githubusercontent." + "com/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum",
+    "".join(["https://", "https://githubusercontent.com", "/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum"]),
 ]
 
 COUNTRIES = {
@@ -35,7 +35,7 @@ COUNTRIES = {
 HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
 
 def gh_api_url(filename: str) -> str:
-    return "https://api." + f"https://github.com{REPO_OWNER}/{REPO_NAME}/contents/{filename}"
+    return "".join(["https://", "https://github.com", f"/repos/{REPO_OWNER}/{REPO_NAME}/contents/{filename}"])
 
 def detect_country(name: str) -> str | None:
     nl = name.lower()
@@ -126,7 +126,7 @@ def send_telegram_report(country_counts: dict[str, int], total_count: int):
         return
     sorted_c = sorted([(c, cnt) for c, cnt in country_counts.items() if cnt > 0], key=lambda x: x[1], reverse=True)
     countries_block = "\n".join(f"{COUNTRIES[c]['flag']} {c} — {cnt}" for c, cnt in sorted_c)
-    donate_url = "https://pay." + "cloudtips.ru/p/5d840674"
+    donate_url = "".join(["https://", "pay.cloudtips.ru", "/p/5d840674"])
 
     msg = (
         "<b>HAVEN · ОБНОВЛЕНИЕ</b>\n\n"
@@ -149,7 +149,7 @@ def send_telegram_report(country_counts: dict[str, int], total_count: int):
         "❤️ имба   🗿 норм\n"
         "👎 ужасно"
     )
-    tg_url = "https://api." + f"telegram.org/bot{TG_BOT_TOKEN}/sendMessage"
+    tg_url = "".join(["https://", "api.telegram.org", f"/bot{TG_BOT_TOKEN}/sendMessage"])
     requests.post(tg_url, json={"chat_id": TG_CHANNEL_ID, "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
 
 def update_subscriptions():
