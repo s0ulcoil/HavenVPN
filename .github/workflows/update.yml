@@ -2,11 +2,8 @@ name: Update HavenAuto
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
-  push:
-    paths:
-      - 'Haven'
-  workflow_dispatch:
+    - cron: '0 12 * * *'  # Каждый день в 15:00 МСК (12:00 UTC)
+  workflow_dispatch:       
 
 permissions:
   contents: write
