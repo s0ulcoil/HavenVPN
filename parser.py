@@ -152,7 +152,9 @@ def update_subscriptions():
             all_links.extend(decode_links(r.text))
         except Exception:
             continue
-    seen, counts, obs, tags, ready = set(), {c: 0 for c in COUNTRIES}, [], [], []
+    seen, counts = set(), {c: 0 for c in COUNTRIES}
+    obs_main, tags_main, ready_main = [], [], []
+    obs_bs, tags_bs, ready_bs = [], [], []
     for link in all_links:
         if all(c >= LIMIT_PER_COUNTRY for c in counts.values()):
             break
@@ -168,11 +170,22 @@ def update_subscriptions():
         counts[c] += 1
         num = counts[c]
         flag = COUNTRIES[c]["flag"]
-        ready.append(f"{base}#{urllib.parse.quote(f'HavenVPN | {flag} {c} #{num}')}")
-        ob = link_to_xray_outbound(link, f"{COUNTRIES[c]['code']}{num}")
-        if ob:
-            obs.append(ob)
-            tags.append(f"{COUNTRIES[c]['code']}{num}")
+        link_str = f"{base}#{urllib.parse.quote(f'HavenVPN | {flag} {c} #{num}')}"
+        tag_str = f"{COUNTRIES[c]['code']}{num}"
+        ob = link_to_xray_outbound(link, tag_str)
+        if c == "Белые списки":
+            ready_bs.append(link_str)
+            if ob:
+                obs_bs.append(ob)
+                tags_bs.append(tag_str)
+        else:
+            ready_main.append(link_str)
+            if ob:
+                obs_main.append(ob)
+                tags_main.append(tag_str)
+    ready = ready_main + ready_bs
+    obs = obs_main + obs_bs
+    tags = tags_main + tags_bs
     if not obs:
         return
     ann = build_announce_header()
