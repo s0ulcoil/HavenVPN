@@ -1,4 +1,5 @@
-import os, base64, json, hashlib, urllib.parse, requests
+import os, base64, json, hashlib, time, socket, subprocess, urllib.parse, requests
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
 GITHUB_TOKEN = os.getenv("GH_TOKEN", "")
@@ -116,6 +117,35 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
         stream["grpcSettings"] = {"serviceName": q.get("serviceName", "")}
     return {"tag": tag, "protocol": "vless", "settings": {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]}, "streamSettings": stream}
 
+def check_outbound_alive(ob: dict) -> bool:
+    """Поднимает временный Xray на свободном порту и проверяет реальный отклик сервера."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        local_port = s.getsockname()[1]
+    test_cfg = {
+        "log": {"loglevel": "none"},
+        "inbounds": [{"listen": "127.0.0.1", "port": local_port, "protocol": "socks", "settings": {"udp": False}}],
+        "outbounds": [ob]
+    }
+    cfg_path = f"/tmp/xray_test_{local_port}.json"
+    with open(cfg_path, "w", encoding="utf-8") as f:
+        json.dump(test_cfg, f)
+    proc = subprocess.Popen(["xray", "run", "-c", cfg_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    alive = False
+    try:
+        time.sleep(0.35)
+        proxies = {"http": f"socks5h://127.0.0.1:{local_port}", "https": f"socks5h://127.0.0.1:{local_port}"}
+        r = requests.get(f"http://{PING_HOST}/generate_204", proxies=proxies, timeout=3.5)
+        alive = r.status_code in (200, 204)
+    except Exception:
+        alive = False
+    finally:
+        proc.terminate()
+        proc.wait(timeout=2)
+        if os.path.exists(cfg_path):
+            os.remove(cfg_path)
+    return alive
+
 def build_announce_header() -> str:
     now_str = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
     txt = f"   последнее обновление : {now_str}\n     перед подключением проверяйте пинг - ⏱️ \n            не работает? обновите - 🔄️\n             тг канал @hiddenwikipedia"
@@ -153,12 +183,9 @@ def update_subscriptions():
             all_links.extend(decode_links(r.text))
         except Exception:
             continue
-    seen, counts = set(), {c: 0 for c in COUNTRIES}
-    obs_main, tags_main, ready_main = [], [], []
-    obs_bs, tags_bs, ready_bs = [], [], []
+
+    seen, candidates = set(), []
     for link in all_links:
-        if all(counts[c] >= (LIMIT_WHITELIST if c == "Белые списки" else LIMIT_PER_COUNTRY) for c in COUNTRIES):
-            break
         if not link.startswith(("vless://", "hysteria2://", "hy2://")):
             continue
         base, name_enc = link.split("#", 1) if "#" in link else (link, "")
@@ -167,35 +194,53 @@ def update_subscriptions():
         c = detect_category(link, urllib.parse.unquote(name_enc))
         if not c:
             continue
+        ob = link_to_xray_outbound(link, "test")
+        if not ob:
+            continue
+        seen.add(base)
+        candidates.append((c, base, ob))
+
+    # Проверяем все подходящие ключи параллельно в 10 потоков
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        results = list(pool.map(lambda item: check_outbound_alive(item[2]), candidates))
+
+    counts = {c: 0 for c in COUNTRIES}
+    obs_main, tags_main, ready_main = [], [], []
+    obs_bs, tags_bs, ready_bs = [], [], []
+
+    for (c, base, ob), is_alive in zip(candidates, results):
+        if not is_alive:
+            continue
         max_limit = LIMIT_WHITELIST if c == "Белые списки" else LIMIT_PER_COUNTRY
         if counts[c] >= max_limit:
             continue
-        seen.add(base)
         counts[c] += 1
         num = counts[c]
         flag = COUNTRIES[c]["flag"]
         link_str = f"{base}#{urllib.parse.quote(f'HavenVPN | {flag} {c} #{num}')}"
         tag_str = f"{COUNTRIES[c]['code']}{num}"
-        ob = link_to_xray_outbound(link, tag_str)
+        ob["tag"] = tag_str
         if c == "Белые списки":
             ready_bs.append(link_str)
-            if ob:
-                obs_bs.append(ob)
-                tags_bs.append(tag_str)
+            obs_bs.append(ob)
+            tags_bs.append(tag_str)
         else:
             ready_main.append(link_str)
-            if ob:
-                obs_main.append(ob)
-                tags_main.append(tag_str)
+            obs_main.append(ob)
+            tags_main.append(tag_str)
+
     ready = ready_main + ready_bs
     obs = obs_main + obs_bs
     tags = tags_main + tags_bs
     if not obs:
+        print("Ни один сервер не прошел проверку пинга.")
         return
+
     new_hash = hashlib.sha256("\n".join(ready).encode("utf-8")).hexdigest()[:16]
     if new_hash == old_hash:
-        print("Изменений в исходной подписке нет. Пропускаем обновление.")
+        print("Рабочие ключи не изменились. Пропускаем обновление.")
         return
+
     ann = build_announce_header()
     hash_line = f"#last-hash: {new_hash}"
     m_hdr.extend([hash_line, ann])
@@ -210,7 +255,7 @@ def update_subscriptions():
         b["fallbackTag"] = "direct"
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
-        print("Обнаружены новые ключи! Подписки и канал обновлены.")
+        print(f"Обновлено рабочих ключей: {len(obs)} шт.")
         send_telegram_report(counts, counts["Белые списки"])
 
 if __name__ == "__main__":
