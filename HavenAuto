@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTAuMTIuMjAyNiAxNTo0NyDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTAuMTIuMjAyNiAxNTo1NCDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор ",
@@ -103,37 +103,70 @@
       }
     },
     {
-      "tag": "de2",
+      "tag": "de3",
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "4cgany.createfilestoragemkhr.info",
+            "address": "notes128.gazette.help",
             "port": 443,
             "users": [
               {
-                "id": "5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
+                "id": "3e58f3a5-aac5-44a9-8187-ef13de47d5e7",
+                "encryption": "none"
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "4cgany.createfilestoragemkhr.info",
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "notes128.gazette.help",
           "fingerprint": "firefox",
-          "publicKey": "t53XI6fTLJEGQcftme_Spzy22Ms_Dms3iWJFG1NLBRk",
-          "shortId": "29455a3a790acbd0",
-          "spiderX": "/"
+          "allowInsecure": false
+        },
+        "wsSettings": {
+          "path": "/api/notes/v128-de",
+          "headers": {
+            "Host": "notes128.gazette.help"
+          }
         }
       }
     },
     {
-      "tag": "nl2",
+      "tag": "bs1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "177.202.118.4",
+            "port": 3019,
+            "users": [
+              {
+                "id": "c10d882e-f5e0-4015-9987-c566e43ef8ad",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "nl3-48k.wcloud.su",
+          "fingerprint": "firefox",
+          "allowInsecure": false
+        },
+        "grpcSettings": {
+          "serviceName": "grpc"
+        }
+      }
+    },
+    {
+      "tag": "nl1",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -162,6 +195,29 @@
           "headers": {
             "Host": "folio198.illustrates.help"
           }
+        }
+      }
+    },
+    {
+      "tag": "nl2",
+      "protocol": "hysteria",
+      "settings": {
+        "address": "status.kwaratskhelia.top",
+        "port": 443,
+        "version": 2
+      },
+      "streamSettings": {
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "status.kwaratskhelia.top",
+          "alpn": [
+            "h3"
+          ]
+        },
+        "hysteriaSettings": {
+          "auth": "106a7dd1-8701-4016-82fb-eb75226390ff",
+          "version": 2
         }
       }
     },
@@ -273,7 +329,7 @@
       }
     },
     {
-      "tag": "bs1",
+      "tag": "bs2",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -303,6 +359,35 @@
       }
     },
     {
+      "tag": "us2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "216.219.92.177",
+            "port": 443,
+            "users": [
+              {
+                "id": "621328f0-84f2-4500-9f63-6c80547476ba",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "b005aet.us14.hopnode.icu",
+          "fingerprint": "firefox",
+          "publicKey": "pwJIjeAFZfGbwK8y0swcB3i9Zr8q01Rkx_6kX_-YLQU",
+          "shortId": "b362b8261b8be88f",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
       "tag": "us3",
       "protocol": "hysteria",
       "settings": {
@@ -322,66 +407,6 @@
         "hysteriaSettings": {
           "auth": "106a7dd1-8701-4016-82fb-eb75226390ff",
           "version": 2
-        }
-      }
-    },
-    {
-      "tag": "ee1",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "docs.faunabali.cc",
-            "port": 443,
-            "users": [
-              {
-                "id": "106a7dd1-8701-4016-82fb-eb75226390ff",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "docs.faunabali.cc",
-          "fingerprint": "firefox",
-          "publicKey": "22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo",
-          "shortId": "",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "tag": "bs2",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "194.242.46.107",
-            "port": 443,
-            "users": [
-              {
-                "id": "06285b43-b428-4512-9e49-715154406d4a",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "buchacloud.msemse.ru",
-          "fingerprint": "firefox",
-          "publicKey": "O9yxLy77NJhH6PTE3WpGepSfyHFrZ2lodsQ4hgJ6mWE",
-          "shortId": "15a718e184b318cd",
-          "spiderX": "/"
         }
       }
     },
@@ -531,16 +556,17 @@
         "selector": [
           "us1",
           "de1",
-          "de2",
+          "de3",
+          "bs1",
+          "nl1",
           "nl2",
           "nl3",
           "pl1",
           "pl2",
           "pl3",
-          "bs1",
-          "us3",
-          "ee1",
           "bs2",
+          "us2",
+          "us3",
           "bs3",
           "gb1",
           "gb2",
@@ -577,16 +603,17 @@
     "subjectSelector": [
       "us1",
       "de1",
-      "de2",
+      "de3",
+      "bs1",
+      "nl1",
       "nl2",
       "nl3",
       "pl1",
       "pl2",
       "pl3",
-      "bs1",
-      "us3",
-      "ee1",
       "bs2",
+      "us2",
+      "us3",
       "bs3",
       "gb1",
       "gb2",
