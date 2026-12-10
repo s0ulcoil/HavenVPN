@@ -6,6 +6,7 @@ REPO_OWNER, REPO_NAME = "s0ulcoil", "HavenVPN"
 MANUAL_FILE, AUTO_FILE = "Haven", "HavenAuto"
 TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "")
 TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
+TG_MESSAGE_ID = os.getenv("TG_MESSAGE_ID", "")
 LIMIT_PER_COUNTRY = 3
 
 RAW_HOST = ".".join(["raw", "githubusercontent", "com"])
@@ -120,21 +121,26 @@ def build_announce_header() -> str:
     txt = f"   последнее обновление : {now_str}\n     перед подключением проверяйте пинг - ⏱️ \n            не работает? обновите - 🔄️\n             тг канал @hiddenwikipedia"
     return "#announce:  base64: " + base64.b64encode(txt.encode("utf-8")).decode("utf-8")
 
-def send_telegram_report(counts: dict[str, int], wl_count: int):
+def update_telegram_status(counts: dict[str, int], wl_count: int):
     if not TG_BOT_TOKEN or not TG_CHANNEL_ID:
         return
+    now_str = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
     sorted_c = sorted([(c, cnt) for c, cnt in counts.items() if cnt > 0], key=lambda x: x[1], reverse=True)
     c_block = "\n".join(f"{COUNTRIES[c]['flag']} {c} — {cnt}" for c, cnt in sorted_c)
     msg = (
-        "<b>HAVEN · ОБНОВЛЕНИЕ</b>\n\nСерверы обновлены, добавлены новые локации.\n\n— Новые серверы —\n\n"
-        f"{c_block}\n\n— Статус —\nБелые списки: обновил\nДоступно сейчас: {wl_count} шт.\n\n"
-        "Обновите подписку, чтобы получить актуальные конфигурации.\n\n<blockquote>"
-        "Наш бот в котором можно получить подписки\n@HavenVPNrobot\n\nПоддержать проект донатом\n"
-        f"https://{DONATE_HOST}/p/5d840674\n\nПоддержать криптой (Tonkeeper)\n"
-        "<code>UQCU_NLnOAZOVdjVMQWQISjjjG2xxvuNP</code></blockquote>\n"
-        "Как вам обновление?\n❤️ имба   🗿 норм\n👎 ужасно"
+        f"<b>HAVEN · СТАТУС СЕРВЕРОВ</b>\n<i>Обновлено: {now_str}</i>\n\n— Активные локации —\n\n"
+        f"{c_block}\n\n— Статус —\nБелые списки: работают ({wl_count} шт.)\nАвтообновление: каждый час\n\n"
+        "Чтобы применить свежие ключи, просто нажмите «Обновить подписку» в приложении.\n\n<blockquote>"
+        "Получить подписки в боте:\n@HavenVPNrobot\n\nПоддержать проект донатом:\n"
+        f"https://{DONATE_HOST}/p/5d840674\n\nПоддержать криптой (Tonkeeper):\n"
+        "<code>UQCU_NLnOAZOVdjVMQWQISjjjG2xxvuNP</code></blockquote>"
     )
-    requests.post(f"https://{TG_HOST}/bot{TG_BOT_TOKEN}/sendMessage", json={"chat_id": TG_CHANNEL_ID, "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=10)
+    payload = {"chat_id": TG_CHANNEL_ID, "text": msg, "parse_mode": "HTML", "disable_web_page_preview": True}
+    if TG_MESSAGE_ID:
+        payload["message_id"] = int(TG_MESSAGE_ID)
+        requests.post(f"https://{TG_HOST}/bot{TG_BOT_TOKEN}/editMessageText", json=payload, timeout=10)
+    else:
+        requests.post(f"https://{TG_HOST}/bot{TG_BOT_TOKEN}/sendMessage", json=payload, timeout=10)
 
 def update_subscriptions():
     m_raw, m_sha = get_github_file(MANUAL_FILE)
@@ -188,7 +194,7 @@ def update_subscriptions():
         b["fallbackTag"] = "direct"
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
-        send_telegram_report(counts, counts["Белые списки"])
+        update_telegram_status(counts, counts["Белые списки"])
 
 if __name__ == "__main__":
     update_subscriptions()
