@@ -2,8 +2,8 @@ name: Update HavenAuto
 
 on:
   schedule:
-    - cron: '0 */3 * * *'  # Запуск каждые 3 часа
-  workflow_dispatch:       # Кнопка для ручного запуска в любое время
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
