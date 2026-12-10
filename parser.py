@@ -167,7 +167,8 @@ def update_subscriptions():
         seen.add(base)
         counts[c] += 1
         num = counts[c]
-        ready.append(f"{base}#{urllib.parse.quote(f'HavenVPN | {COUNTRIES[c][\"flag\"]} {c} #{num}')}")
+        flag = COUNTRIES[c]["flag"]
+        ready.append(f"{base}#{urllib.parse.quote(f'HavenVPN | {flag} {c} #{num}')}")
         ob = link_to_xray_outbound(link, f"{COUNTRIES[c]['code']}{num}")
         if ob:
             obs.append(ob)
