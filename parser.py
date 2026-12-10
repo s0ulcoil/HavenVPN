@@ -1,4 +1,4 @@
-import os, base64, json, urllib.parse, requests
+import os, base64, json, hashlib, urllib.parse, requests
 from datetime import datetime, timezone, timedelta
 
 GITHUB_TOKEN = os.getenv("GH_TOKEN", "")
@@ -6,7 +6,9 @@ REPO_OWNER, REPO_NAME = "s0ulcoil", "HavenVPN"
 MANUAL_FILE, AUTO_FILE = "Haven", "HavenAuto"
 TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "")
 TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
-LIMIT_PER_COUNTRY = 3
+
+LIMIT_PER_COUNTRY = 2
+LIMIT_WHITELIST = 10
 
 RAW_HOST = ".".join(["raw", "githubusercontent", "com"])
 API_HOST = ".".join(["api", "github", "com"])
@@ -23,15 +25,11 @@ WHITELIST_SNI_KW = [
 
 COUNTRIES = {
     "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "cdn"]},
-    "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
-    "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
-    "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
-    "Эстония": {"flag": "🇪🇪", "code": "ee", "kw": ["EE", "Estonia", "Tallinn", "🇪🇪"]},
-    "Нидерланды": {"flag": "🇳🇱", "code": "nl", "kw": ["NL", "Netherlands", "Amsterdam", "🇳🇱"]},
+    "Латвия": {"flag": "🇱🇻", "code": "lv", "kw": ["LV", "Latvia", "Riga", "🇱🇻"]},
     "Швеция": {"flag": "🇸🇪", "code": "se", "kw": ["SE", "Sweden", "Stockholm", "🇸🇪"]},
-    "Великобритания": {"flag": "🇬🇧", "code": "gb", "kw": ["GB", "UK", "United Kingdom", "London", "🇬🇧"]},
-    "США": {"flag": "🇺🇸", "code": "us", "kw": ["US", "United States", "USA", "🇺🇸"]},
-    "Турция": {"flag": "🇹🇷", "code": "tr", "kw": ["TR", "Turkey", "Istanbul", "🇹🇷"]},
+    "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
+    "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
+    "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
 }
 
 HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
@@ -53,16 +51,19 @@ def detect_category(link: str, name: str) -> str | None:
             return c
     return None
 
-def split_headers_and_body(raw: str) -> tuple[list[str], str]:
-    h, b, started = [], [], False
+def split_headers_and_body(raw: str) -> tuple[list[str], str, str]:
+    h, b, started, last_hash = [], [], False, ""
     for line in raw.splitlines():
-        if not started and line.strip().startswith("#"):
-            if not line.strip().startswith("#announce:"):
+        s = line.strip()
+        if not started and s.startswith("#"):
+            if s.startswith("#last-hash:"):
+                last_hash = s.split(":", 1)[1].strip()
+            elif not s.startswith("#announce:"):
                 h.append(line)
         else:
             started = True
             b.append(line)
-    return h, "\n".join(b).strip()
+    return h, "\n".join(b).strip(), last_hash
 
 def decode_links(text: str) -> list[str]:
     text = text.strip()
@@ -141,8 +142,8 @@ def update_subscriptions():
     a_raw, a_sha = get_github_file(AUTO_FILE)
     if not a_raw:
         return
-    m_hdr, m_body = split_headers_and_body(m_raw)
-    a_hdr, a_body = split_headers_and_body(a_raw)
+    m_hdr, m_body, _ = split_headers_and_body(m_raw)
+    a_hdr, a_body, old_hash = split_headers_and_body(a_raw)
     cfg = json.loads(a_body)
     all_links = [l for l in decode_links(m_body) if "vip" in urllib.parse.unquote(l).lower()]
     for url in SOURCE_URLS:
@@ -156,7 +157,7 @@ def update_subscriptions():
     obs_main, tags_main, ready_main = [], [], []
     obs_bs, tags_bs, ready_bs = [], [], []
     for link in all_links:
-        if all(c >= LIMIT_PER_COUNTRY for c in counts.values()):
+        if all(counts[c] >= (LIMIT_WHITELIST if c == "Белые списки" else LIMIT_PER_COUNTRY) for c in COUNTRIES):
             break
         if not link.startswith(("vless://", "hysteria2://", "hy2://")):
             continue
@@ -164,7 +165,10 @@ def update_subscriptions():
         if base in seen:
             continue
         c = detect_category(link, urllib.parse.unquote(name_enc))
-        if not c or counts[c] >= LIMIT_PER_COUNTRY:
+        if not c:
+            continue
+        max_limit = LIMIT_WHITELIST if c == "Белые списки" else LIMIT_PER_COUNTRY
+        if counts[c] >= max_limit:
             continue
         seen.add(base)
         counts[c] += 1
@@ -188,10 +192,15 @@ def update_subscriptions():
     tags = tags_main + tags_bs
     if not obs:
         return
+    new_hash = hashlib.sha256("\n".join(ready).encode("utf-8")).hexdigest()[:16]
+    if new_hash == old_hash:
+        print("Изменений в исходной подписке нет. Пропускаем обновление.")
+        return
     ann = build_announce_header()
-    m_hdr.append(ann)
+    hash_line = f"#last-hash: {new_hash}"
+    m_hdr.extend([hash_line, ann])
     ok_m = put_github_file(MANUAL_FILE, "\n".join(m_hdr) + "\n\n" + "\n".join(ready), m_sha, "Auto-update Haven")
-    a_hdr.append(ann)
+    a_hdr.extend([hash_line, ann])
     cfg["inbounds"] = [{"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"accounts": [{"pass": "MlQC5PptQmoR", "user": "happ-socks"}], "auth": "password", "udp": True}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": True}, "tag": "socks"}]
     cfg["outbounds"] = obs + [ob for ob in cfg.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     cfg.pop("observatory", None)
@@ -201,6 +210,7 @@ def update_subscriptions():
         b["fallbackTag"] = "direct"
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
+        print("Обнаружены новые ключи! Подписки и канал обновлены.")
         send_telegram_report(counts, counts["Белые списки"])
 
 if __name__ == "__main__":
