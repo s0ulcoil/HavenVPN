@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTAuMTIuMjAyNiAyMDowMSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTAuMTIuMjAyNiAyMDowNSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор ",
@@ -220,38 +220,6 @@
       }
     },
     {
-      "tag": "fi3",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "82.25.161.246",
-            "port": 443,
-            "users": [
-              {
-                "id": "5fb2d1c2-ca6a-465b-8337-79a29caf4f22",
-                "encryption": "none"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "grpc",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "www.vasinvpn.shop",
-          "fingerprint": "chrome",
-          "publicKey": "XXPiLZm0h4AioNSpHStzyN-duWye5E7QtMkesDjgBAE",
-          "shortId": "50bf10e05a6ee954",
-          "spiderX": "/"
-        },
-        "grpcSettings": {
-          "serviceName": "fi443grpc"
-        }
-      }
-    },
-    {
       "tag": "bs2",
       "protocol": "vless",
       "settings": {
@@ -285,40 +253,37 @@
       }
     },
     {
-      "tag": "bs3",
+      "tag": "de1",
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "api.14887277.xyz",
+            "address": "185.126.67.14",
             "port": 443,
             "users": [
               {
-                "id": "64e3c54e-4ba1-0001-b6fc-825ca95e7180",
-                "encryption": "none"
+                "id": "e117a2ec-a499-4eef-b783-751c3f2a2f04",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "ws",
-        "security": "tls",
-        "tlsSettings": {
-          "serverName": "bioton-trade.ru",
-          "fingerprint": "chrome",
-          "allowInsecure": false
-        },
-        "wsSettings": {
-          "path": "/session-ws",
-          "headers": {
-            "Host": "fade.api.14887277.xyz"
-          }
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "gr-akenai.xenovpn.top",
+          "fingerprint": "firefox",
+          "publicKey": "d2nNQU-hJWYlO4u4wDySIJrOpv3U1j7hRFV9UeNyDzQ",
+          "shortId": "",
+          "spiderX": "/"
         }
       }
     },
     {
-      "tag": "de1",
+      "tag": "de2",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -348,34 +313,32 @@
       }
     },
     {
-      "tag": "de2",
+      "tag": "de3",
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "130.49.10.2",
-            "port": 8443,
+            "address": "217.198.13.11",
+            "port": 443,
             "users": [
               {
-                "id": "09dd0c6e-2b84-3210-0efb-95942beee6bd",
-                "encryption": "none"
+                "id": "3e58f3a5-aac5-44a9-8187-ef13de47d5e7",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "grpc",
+        "network": "tcp",
         "security": "reality",
         "realitySettings": {
-          "serverName": "res.cdn.office.net",
+          "serverName": "edge.copperkiln.top",
           "fingerprint": "firefox",
-          "publicKey": "4g8R0-Acc1LjppgvUopldH0Wg3JA2tPXvYB96aJnigo",
-          "shortId": "",
+          "publicKey": "_qqNAJTeout0pIp1JdGbxHYEQjJdKaWkMWOeFa7uchM",
+          "shortId": "3f8f63d4b2a5226f",
           "spiderX": "/"
-        },
-        "grpcSettings": {
-          "serviceName": "TunService"
         }
       }
     },
@@ -471,6 +434,36 @@
     },
     {
       "tag": "nl2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "cdn.zorropizza.top",
+            "port": 443,
+            "users": [
+              {
+                "id": "106a7dd1-8701-4016-82fb-eb75226390ff",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "cdn.zorropizza.top",
+          "fingerprint": "firefox",
+          "publicKey": "22mH2kO_6Q43slZjf-njD9TMv9xeYMA1P28PzEtqOWo",
+          "shortId": "",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "nl3",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -609,15 +602,15 @@
           "fi1",
           "fi2",
           "bs1",
-          "fi3",
           "bs2",
-          "bs3",
           "de1",
           "de2",
+          "de3",
           "pl1",
           "pl2",
           "nl1",
           "nl2",
+          "nl3",
           "gb1",
           "gb2",
           "gb3"
@@ -657,15 +650,15 @@
       "fi1",
       "fi2",
       "bs1",
-      "fi3",
       "bs2",
-      "bs3",
       "de1",
       "de2",
+      "de3",
       "pl1",
       "pl2",
       "nl1",
       "nl2",
+      "nl3",
       "gb1",
       "gb2",
       "gb3"
