@@ -1,5 +1,4 @@
-import os, base64, json, hashlib, time, socket, subprocess, urllib.parse, requests
-from concurrent.futures import ThreadPoolExecutor
+import os, base64, json, urllib.parse, requests
 from datetime import datetime, timezone, timedelta
 
 GITHUB_TOKEN = os.getenv("GH_TOKEN", "")
@@ -7,9 +6,7 @@ REPO_OWNER, REPO_NAME = "s0ulcoil", "HavenVPN"
 MANUAL_FILE, AUTO_FILE = "Haven", "HavenAuto"
 TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN", "")
 TG_CHANNEL_ID = os.getenv("TG_CHANNEL_ID", "")
-
-LIMIT_PER_COUNTRY = 2
-LIMIT_WHITELIST = 10
+LIMIT_PER_COUNTRY = 3
 
 RAW_HOST = ".".join(["raw", "githubusercontent", "com"])
 API_HOST = ".".join(["api", "github", "com"])
@@ -26,11 +23,15 @@ WHITELIST_SNI_KW = [
 
 COUNTRIES = {
     "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "cdn"]},
-    "Латвия": {"flag": "🇱🇻", "code": "lv", "kw": ["LV", "Latvia", "Riga", "🇱🇻"]},
-    "Швеция": {"flag": "🇸🇪", "code": "se", "kw": ["SE", "Sweden", "Stockholm", "🇸🇪"]},
-    "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
+    "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
+    "Эстония": {"flag": "🇪🇪", "code": "ee", "kw": ["EE", "Estonia", "Tallinn", "🇪🇪"]},
+    "Нидерланды": {"flag": "🇳🇱", "code": "nl", "kw": ["NL", "Netherlands", "Amsterdam", "🇳🇱"]},
+    "Швеция": {"flag": "🇸🇪", "code": "se", "kw": ["SE", "Sweden", "Stockholm", "🇸🇪"]},
+    "Великобритания": {"flag": "🇬🇧", "code": "gb", "kw": ["GB", "UK", "United Kingdom", "London", "🇬🇧"]},
+    "США": {"flag": "🇺🇸", "code": "us", "kw": ["US", "United States", "USA", "🇺🇸"]},
+    "Турция": {"flag": "🇹🇷", "code": "tr", "kw": ["TR", "Turkey", "Istanbul", "🇹🇷"]},
 }
 
 HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
@@ -52,19 +53,16 @@ def detect_category(link: str, name: str) -> str | None:
             return c
     return None
 
-def split_headers_and_body(raw: str) -> tuple[list[str], str, str]:
-    h, b, started, last_hash = [], [], False, ""
+def split_headers_and_body(raw: str) -> tuple[list[str], str]:
+    h, b, started = [], [], False
     for line in raw.splitlines():
-        s = line.strip()
-        if not started and s.startswith("#"):
-            if s.startswith("#last-hash:"):
-                last_hash = s.split(":", 1)[1].strip()
-            elif not s.startswith("#announce:"):
+        if not started and line.strip().startswith("#"):
+            if not line.strip().startswith("#announce:"):
                 h.append(line)
         else:
             started = True
             b.append(line)
-    return h, "\n".join(b).strip(), last_hash
+    return h, "\n".join(b).strip()
 
 def decode_links(text: str) -> list[str]:
     text = text.strip()
@@ -117,34 +115,6 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
         stream["grpcSettings"] = {"serviceName": q.get("serviceName", "")}
     return {"tag": tag, "protocol": "vless", "settings": {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]}, "streamSettings": stream}
 
-def check_outbound_alive(ob: dict) -> bool:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind(("127.0.0.1", 0))
-        local_port = s.getsockname()[1]
-    test_cfg = {
-        "log": {"loglevel": "none"},
-        "inbounds": [{"listen": "127.0.0.1", "port": local_port, "protocol": "socks", "settings": {"udp": False}}],
-        "outbounds": [ob]
-    }
-    cfg_path = f"/tmp/xray_test_{local_port}.json"
-    with open(cfg_path, "w", encoding="utf-8") as f:
-        json.dump(test_cfg, f)
-    proc = subprocess.Popen(["xray", "run", "-c", cfg_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    alive = False
-    try:
-        time.sleep(0.35)
-        proxies = {"http": f"socks5h://127.0.0.1:{local_port}", "https": f"socks5h://127.0.0.1:{local_port}"}
-        r = requests.get(f"http://{PING_HOST}/generate_204", proxies=proxies, timeout=3.5)
-        alive = r.status_code in (200, 204)
-    except Exception:
-        alive = False
-    finally:
-        proc.terminate()
-        proc.wait(timeout=2)
-        if os.path.exists(cfg_path):
-            os.remove(cfg_path)
-    return alive
-
 def build_announce_header() -> str:
     now_str = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
     txt = f"   последнее обновление : {now_str}\n     перед подключением проверяйте пинг - ⏱️ \n            не работает? обновите - 🔄️\n             тг канал @hiddenwikipedia"
@@ -171,8 +141,8 @@ def update_subscriptions():
     a_raw, a_sha = get_github_file(AUTO_FILE)
     if not a_raw:
         return
-    m_hdr, m_body, _ = split_headers_and_body(m_raw)
-    a_hdr, a_body, old_hash = split_headers_and_body(a_raw)
+    m_hdr, m_body = split_headers_and_body(m_raw)
+    a_hdr, a_body = split_headers_and_body(a_raw)
     cfg = json.loads(a_body)
     all_links = [l for l in decode_links(m_body) if "vip" in urllib.parse.unquote(l).lower()]
     for url in SOURCE_URLS:
@@ -182,72 +152,32 @@ def update_subscriptions():
             all_links.extend(decode_links(r.text))
         except Exception:
             continue
-
-    seen, candidates = set(), []
+    seen, counts, obs, tags, ready = set(), {c: 0 for c in COUNTRIES}, [], [], []
     for link in all_links:
+        if all(c >= LIMIT_PER_COUNTRY for c in counts.values()):
+            break
         if not link.startswith(("vless://", "hysteria2://", "hy2://")):
             continue
         base, name_enc = link.split("#", 1) if "#" in link else (link, "")
         if base in seen:
             continue
         c = detect_category(link, urllib.parse.unquote(name_enc))
-        if not c:
-            continue
-        ob = link_to_xray_outbound(link, "test")
-        if not ob:
+        if not c or counts[c] >= LIMIT_PER_COUNTRY:
             continue
         seen.add(base)
-        candidates.append((c, base, ob))
-
-    # Белые списки пропускаем без проверки, остальные проверяем через Xray
-    def verify_item(item):
-        c, _, ob = item
-        return True if c == "Белые списки" else check_outbound_alive(ob)
-
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        results = list(pool.map(verify_item, candidates))
-
-    counts = {c: 0 for c in COUNTRIES}
-    obs_main, tags_main, ready_main = [], [], []
-    obs_bs, tags_bs, ready_bs = [], [], []
-
-    for (c, base, ob), is_alive in zip(candidates, results):
-        if not is_alive:
-            continue
-        max_limit = LIMIT_WHITELIST if c == "Белые списки" else LIMIT_PER_COUNTRY
-        if counts[c] >= max_limit:
-            continue
         counts[c] += 1
         num = counts[c]
-        flag = COUNTRIES[c]["flag"]
-        link_str = f"{base}#{urllib.parse.quote(f'HavenVPN | {flag} {c} #{num}')}"
-        tag_str = f"{COUNTRIES[c]['code']}{num}"
-        ob["tag"] = tag_str
-        if c == "Белые списки":
-            ready_bs.append(link_str)
-            obs_bs.append(ob)
-            tags_bs.append(tag_str)
-        else:
-            ready_main.append(link_str)
-            obs_main.append(ob)
-            tags_main.append(tag_str)
-
-    ready = ready_main + ready_bs
-    obs = obs_main + obs_bs
-    tags = tags_main + tags_bs
+        ready.append(f"{base}#{urllib.parse.quote(f'HavenVPN | {COUNTRIES[c][\"flag\"]} {c} #{num}')}")
+        ob = link_to_xray_outbound(link, f"{COUNTRIES[c]['code']}{num}")
+        if ob:
+            obs.append(ob)
+            tags.append(f"{COUNTRIES[c]['code']}{num}")
     if not obs:
         return
-
-    new_hash = hashlib.sha256("\n".join(ready).encode("utf-8")).hexdigest()[:16]
-    if new_hash == old_hash:
-        print("Рабочие ключи не изменились. Пропускаем обновление.")
-        return
-
     ann = build_announce_header()
-    hash_line = f"#last-hash: {new_hash}"
-    m_hdr.extend([hash_line, ann])
+    m_hdr.append(ann)
     ok_m = put_github_file(MANUAL_FILE, "\n".join(m_hdr) + "\n\n" + "\n".join(ready), m_sha, "Auto-update Haven")
-    a_hdr.extend([hash_line, ann])
+    a_hdr.append(ann)
     cfg["inbounds"] = [{"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"accounts": [{"pass": "MlQC5PptQmoR", "user": "happ-socks"}], "auth": "password", "udp": True}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": True}, "tag": "socks"}]
     cfg["outbounds"] = obs + [ob for ob in cfg.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     cfg.pop("observatory", None)
@@ -257,7 +187,6 @@ def update_subscriptions():
         b["fallbackTag"] = "direct"
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
-        print(f"Обновлено ключей: {len(obs)} шт.")
         send_telegram_report(counts, counts["Белые списки"])
 
 if __name__ == "__main__":
