@@ -37,8 +37,10 @@ COUNTRIES = {
 
 HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
 
+
 def gh_api_url(fn: str) -> str:
     return f"https://{API_HOST}/repos/{REPO_OWNER}/{REPO_NAME}/contents/{fn}"
+
 
 def detect_category(link: str, name: str) -> str | None:
     nl = name.lower()
@@ -55,8 +57,6 @@ def detect_category(link: str, name: str) -> str | None:
         if c != "Белые списки" and any(kw.lower() in nl for kw in info["kw"]):
             return c
     return None
-
-
 def split_headers_and_body(raw: str) -> tuple[list[str], str]:
     h, b, started = [], [], False
     for line in raw.splitlines():
@@ -68,6 +68,7 @@ def split_headers_and_body(raw: str) -> tuple[list[str], str]:
             b.append(line)
     return h, "\n".join(b).strip()
 
+
 def decode_links(text: str) -> list[str]:
     text = text.strip()
     if not text:
@@ -77,6 +78,7 @@ def decode_links(text: str) -> list[str]:
         text = base64.b64decode(text).decode("utf-8", errors="ignore")
     return [l.strip() for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
 
+
 def get_github_file(fn: str) -> tuple[str, str | None]:
     r = requests.get(gh_api_url(fn), headers=HEADERS, timeout=10)
     if r.status_code == 200:
@@ -84,11 +86,14 @@ def get_github_file(fn: str) -> tuple[str, str | None]:
         return base64.b64decode(d["content"]).decode("utf-8", errors="ignore"), d["sha"]
     return "", None
 
+
 def put_github_file(fn: str, content: str, sha: str | None, msg: str) -> bool:
     payload = {"message": msg, "content": base64.b64encode(content.encode("utf-8")).decode("utf-8")}
     if sha:
         payload["sha"] = sha
     return requests.put(gh_api_url(fn), headers=HEADERS, json=payload, timeout=15).status_code in (200, 201)
+
+
 def link_to_xray_outbound(link: str, tag: str) -> dict | None:
     p = urllib.parse.urlparse(link)
     if p.scheme not in ("vless", "hysteria2", "hy2") or not p.hostname or not p.username:
@@ -99,7 +104,17 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
         tls = {"serverName": q.get("sni", p.hostname), "alpn": ["h3"]}
         if q.get("pinSHA256"):
             tls["pinnedPeerCertSha256"] = q["pinSHA256"]
-        return {"tag": tag, "protocol": "hysteria", "settings": {"address": p.hostname, "port": port, "version": 2}, "streamSettings": {"network": "hysteria", "security": "tls", "tlsSettings": tls, "hysteriaSettings": {"auth": urllib.parse.unquote(p.username), "version": 2}}}
+        return {
+            "tag": tag,
+            "protocol": "hysteria",
+            "settings": {"address": p.hostname, "port": port, "version": 2},
+            "streamSettings": {
+                "network": "hysteria",
+                "security": "tls",
+                "tlsSettings": tls,
+                "hysteriaSettings": {"auth": urllib.parse.unquote(p.username), "version": 2}
+            }
+        }
     if q.get("encryption", "none") != "none":
         return None
     u = {"id": p.username, "encryption": "none"}
@@ -112,17 +127,28 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
     if sec == "tls":
         stream["tlsSettings"] = {"serverName": q.get("sni", p.hostname), "fingerprint": q.get("fp", "chrome"), "allowInsecure": False}
     elif sec == "reality":
-        stream["realitySettings"] = {"serverName": q.get("sni", ""), "fingerprint": q.get("fp", "chrome"), "publicKey": q.get("pbk", ""), "shortId": q.get("sid", ""), "spiderX": q.get("spx", "/")}
+        stream["realitySettings"] = {
+            "serverName": q.get("sni", ""),
+            "fingerprint": q.get("fp", "chrome"),
+            "publicKey": q.get("pbk", ""),
+            "shortId": q.get("sid", ""),
+            "spiderX": q.get("spx", "/")
+        }
     if net == "ws":
         stream["wsSettings"] = {"path": q.get("path", "/"), "headers": {"Host": q.get("host", q.get("sni", p.hostname))}}
     elif net == "grpc":
         stream["grpcSettings"] = {"serviceName": q.get("serviceName", "")}
-    return {"tag": tag, "protocol": "vless", "settings": {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]}, "streamSettings": stream}
-
+    return {
+        "tag": tag,
+        "protocol": "vless",
+        "settings": {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]},
+        "streamSettings": stream
+    }
 def build_announce_header() -> str:
     now_str = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
     txt = f"   последнее обновление : {now_str}\n     перед подключением проверяйте пинг - ⏱️ \n            не работает? обновите - 🔄️\n             тг канал @hiddenwikipedia"
     return "#announce:  base64: " + base64.b64encode(txt.encode("utf-8")).decode("utf-8")
+
 
 def update_telegram_status(counts: dict[str, int], wl_count: int):
     if not TG_BOT_TOKEN or not TG_CHANNEL_ID:
@@ -144,6 +170,7 @@ def update_telegram_status(counts: dict[str, int], wl_count: int):
         requests.post(f"https://{TG_HOST}/bot{TG_BOT_TOKEN}/editMessageText", json=payload, timeout=10)
     else:
         requests.post(f"https://{TG_HOST}/bot{TG_BOT_TOKEN}/sendMessage", json=payload, timeout=10)
+
 
 def update_subscriptions():
     m_raw, m_sha = get_github_file(MANUAL_FILE)
@@ -184,6 +211,9 @@ def update_subscriptions():
             tags.append(f"{COUNTRIES[c]['code']}{num}")
     if not obs:
         return
+
+    ready.sort(key=lambda x: "Белые списки" in urllib.parse.unquote(x))
+
     ann = build_announce_header()
     m_hdr.append(ann)
     ok_m = put_github_file(MANUAL_FILE, "\n".join(m_hdr) + "\n\n" + "\n".join(ready), m_sha, "Auto-update Haven")
@@ -198,6 +228,7 @@ def update_subscriptions():
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
         update_telegram_status(counts, counts["Белые списки"])
+
 
 if __name__ == "__main__":
     update_subscriptions()
