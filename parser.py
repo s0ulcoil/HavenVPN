@@ -13,11 +13,16 @@ API_HOST = ".".join(["api", "github", "com"])
 TG_HOST = ".".join(["api", "telegram", "org"])
 DONATE_HOST = ".".join(["pay", "cloudtips", "ru"])
 PING_HOST = ".".join(["cp", "cloudflare", "com"])
-
 SOURCE_URLS = [f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum"]
 
+WHITELIST_SNI_KW = [
+    "cdn", "whitelist", "white", "yandex", "vk.com", "mail.ru", "sber",
+    "rutube", "ok.ru", "dzen", "ozon", "wildberries", "gosuslugi", "avito",
+    "tinkoff", "mts", "megafon", "beeline", "tele2", "rostel"
+]
+
 COUNTRIES = {
-    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел"]},
+    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "cdn"]},
     "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
     "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
@@ -34,7 +39,14 @@ HEADERS = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.
 def gh_api_url(fn: str) -> str:
     return f"https://{API_HOST}/repos/{REPO_OWNER}/{REPO_NAME}/contents/{fn}"
 
-def detect_country(name: str) -> str | None:
+def detect_category(link: str, name: str) -> str | None:
+    try:
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(link).query))
+        for val in (q.get("sni", "").lower().strip(), q.get("host", "").lower().strip()):
+            if val.endswith((".ru", ".su", ".рф")) or any(kw in val for kw in WHITELIST_SNI_KW):
+                return "Белые списки"
+    except Exception:
+        pass
     nl = name.lower()
     for c, info in COUNTRIES.items():
         if any(kw.lower() in nl for kw in info["kw"]):
@@ -73,22 +85,22 @@ def put_github_file(fn: str, content: str, sha: str | None, msg: str) -> bool:
     if sha:
         payload["sha"] = sha
     return requests.put(gh_api_url(fn), headers=HEADERS, json=payload, timeout=15).status_code in (200, 201)
-
 def link_to_xray_outbound(link: str, tag: str) -> dict | None:
     p = urllib.parse.urlparse(link)
-    if p.scheme not in ("vless", "trojan") or not p.hostname or not p.username:
+    if p.scheme not in ("vless", "hysteria2", "hy2") or not p.hostname or not p.username:
         return None
     q = dict(urllib.parse.parse_qsl(p.query))
     port = p.port or 443
-    if p.scheme == "vless":
-        if q.get("encryption", "none") != "none":
-            return None
-        u = {"id": p.username, "encryption": "none"}
-        if q.get("flow"):
-            u["flow"] = q["flow"]
-        settings = {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]}
-    else:
-        settings = {"servers": [{"address": p.hostname, "port": port, "password": p.username}]}
+    if p.scheme in ("hysteria2", "hy2"):
+        tls = {"serverName": q.get("sni", p.hostname), "alpn": ["h3"]}
+        if q.get("pinSHA256"):
+            tls["pinnedPeerCertSha256"] = q["pinSHA256"]
+        return {"tag": tag, "protocol": "hysteria", "settings": {"address": p.hostname, "port": port, "version": 2}, "streamSettings": {"network": "hysteria", "security": "tls", "tlsSettings": tls, "hysteriaSettings": {"auth": urllib.parse.unquote(p.username), "version": 2}}}
+    if q.get("encryption", "none") != "none":
+        return None
+    u = {"id": p.username, "encryption": "none"}
+    if q.get("flow"):
+        u["flow"] = q["flow"]
     net, sec = q.get("type", "tcp"), q.get("security", "none")
     if net not in ("tcp", "ws", "grpc"):
         return None
@@ -101,7 +113,7 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
         stream["wsSettings"] = {"path": q.get("path", "/"), "headers": {"Host": q.get("host", q.get("sni", p.hostname))}}
     elif net == "grpc":
         stream["grpcSettings"] = {"serviceName": q.get("serviceName", "")}
-    return {"tag": tag, "protocol": p.scheme, "settings": settings, "streamSettings": stream}
+    return {"tag": tag, "protocol": "vless", "settings": {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]}, "streamSettings": stream}
 
 def build_announce_header() -> str:
     now_str = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M МСК")
@@ -144,42 +156,32 @@ def update_subscriptions():
     for link in all_links:
         if all(c >= LIMIT_PER_COUNTRY for c in counts.values()):
             break
-        if not link.startswith(("vless://", "trojan://", "hysteria2://")):
+        if not link.startswith(("vless://", "hysteria2://", "hy2://")):
             continue
         base, name_enc = link.split("#", 1) if "#" in link else (link, "")
         if base in seen:
             continue
-        c = detect_country(urllib.parse.unquote(name_enc))
+        c = detect_category(link, urllib.parse.unquote(name_enc))
         if not c or counts[c] >= LIMIT_PER_COUNTRY:
             continue
         seen.add(base)
         counts[c] += 1
         num = counts[c]
-        human_name = f"HavenVPN | {COUNTRIES[c]['flag']} {c} #{num}"
-        short_tag = f"{COUNTRIES[c]['code']}{num}"
-        ready.append(f"{base}#{urllib.parse.quote(human_name)}")
-        ob = link_to_xray_outbound(link, short_tag)
+        ready.append(f"{base}#{urllib.parse.quote(f'HavenVPN | {COUNTRIES[c][\"flag\"]} {c} #{num}')}")
+        ob = link_to_xray_outbound(link, f"{COUNTRIES[c]['code']}{num}")
         if ob:
             obs.append(ob)
-            tags.append(short_tag)
+            tags.append(f"{COUNTRIES[c]['code']}{num}")
     if not obs:
         return
     ann = build_announce_header()
     m_hdr.append(ann)
     ok_m = put_github_file(MANUAL_FILE, "\n".join(m_hdr) + "\n\n" + "\n".join(ready), m_sha, "Auto-update Haven")
     a_hdr.append(ann)
-    cfg["inbounds"] = [{
-        "listen": "127.0.0.1", "port": 10808, "protocol": "socks",
-        "settings": {"accounts": [{"pass": "MlQC5PptQmoR", "user": "happ-socks"}], "auth": "password", "udp": True},
-        "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": True}, "tag": "socks"
-    }]
-    sys_obs = [ob for ob in cfg.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
-    cfg["outbounds"] = obs + sys_obs
+    cfg["inbounds"] = [{"listen": "127.0.0.1", "port": 10808, "protocol": "socks", "settings": {"accounts": [{"pass": "MlQC5PptQmoR", "user": "happ-socks"}], "auth": "password", "udp": True}, "sniffing": {"destOverride": ["http", "tls", "quic"], "enabled": True}, "tag": "socks"}]
+    cfg["outbounds"] = obs + [ob for ob in cfg.get("outbounds", []) if ob.get("protocol") in ("freedom", "blackhole", "dns")]
     cfg.pop("observatory", None)
-    cfg["burstObservatory"] = {
-        "pingConfig": {"destination": f"http://{PING_HOST}/generate_204", "interval": "1m", "sampling": 3, "timeout": "5s"},
-        "subjectSelector": tags
-    }
+    cfg["burstObservatory"] = {"pingConfig": {"destination": f"http://{PING_HOST}/generate_204", "interval": "1m", "sampling": 3, "timeout": "5s"}, "subjectSelector": tags}
     for b in cfg.get("routing", {}).get("balancers", []):
         b["selector"] = tags
         b["fallbackTag"] = "direct"
