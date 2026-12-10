@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTAuMTIuMjAyNiAxOTo0NiDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTAuMTIuMjAyNiAxOTo1NiDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор ",
@@ -323,36 +323,6 @@
       "settings": {
         "vnext": [
           {
-            "address": "185.126.67.14",
-            "port": 443,
-            "users": [
-              {
-                "id": "e117a2ec-a499-4eef-b783-751c3f2a2f04",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "gr-akenai.xenovpn.top",
-          "fingerprint": "firefox",
-          "publicKey": "d2nNQU-hJWYlO4u4wDySIJrOpv3U1j7hRFV9UeNyDzQ",
-          "shortId": "",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
-      "tag": "de2",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
             "address": "189.74.106.79",
             "port": 443,
             "users": [
@@ -378,32 +348,34 @@
       }
     },
     {
-      "tag": "de3",
+      "tag": "de2",
       "protocol": "vless",
       "settings": {
         "vnext": [
           {
-            "address": "217.198.13.11",
-            "port": 443,
+            "address": "130.49.10.2",
+            "port": 8443,
             "users": [
               {
-                "id": "3e58f3a5-aac5-44a9-8187-ef13de47d5e7",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
+                "id": "09dd0c6e-2b84-3210-0efb-95942beee6bd",
+                "encryption": "none"
               }
             ]
           }
         ]
       },
       "streamSettings": {
-        "network": "tcp",
+        "network": "grpc",
         "security": "reality",
         "realitySettings": {
-          "serverName": "edge.copperkiln.top",
+          "serverName": "res.cdn.office.net",
           "fingerprint": "firefox",
-          "publicKey": "_qqNAJTeout0pIp1JdGbxHYEQjJdKaWkMWOeFa7uchM",
-          "shortId": "3f8f63d4b2a5226f",
+          "publicKey": "4g8R0-Acc1LjppgvUopldH0Wg3JA2tPXvYB96aJnigo",
+          "shortId": "",
           "spiderX": "/"
+        },
+        "grpcSettings": {
+          "serviceName": "TunService"
         }
       }
     },
@@ -473,6 +445,36 @@
       "settings": {
         "vnext": [
           {
+            "address": "130.49.181.63",
+            "port": 4443,
+            "users": [
+              {
+                "id": "acc3e75d-e198-4e32-acac-cabb31e86bd7",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "www.samsung.com",
+          "fingerprint": "firefox",
+          "publicKey": "m-kQNzvKPu6VVFC9UXzvPi7E0JVZEyW6J_htUTWDbmc",
+          "shortId": "1d23493df89b0b76",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "nl2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
             "address": "nl-next.mediastvor.cc",
             "port": 443,
             "users": [
@@ -533,6 +535,35 @@
       "settings": {
         "vnext": [
           {
+            "address": "157.228.64.25",
+            "port": 47443,
+            "users": [
+              {
+                "id": "aa96f68a-f7db-5d37-a071-de1e5216228e",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "aera-reserve.duckdns.org",
+          "fingerprint": "firefox",
+          "publicKey": "2YpmJrld7oOhI76U0LaU-orxCmPiyWKztRZctECUSR8",
+          "shortId": "6bd1201dde9fb11c",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "gb3",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
             "address": "uk.xenovpn.top",
             "port": 443,
             "users": [
@@ -583,12 +614,13 @@
           "bs3",
           "de1",
           "de2",
-          "de3",
           "pl1",
           "pl2",
           "nl1",
+          "nl2",
           "gb1",
-          "gb2"
+          "gb2",
+          "gb3"
         ],
         "fallbackTag": "direct",
         "strategy": {
@@ -630,12 +662,13 @@
       "bs3",
       "de1",
       "de2",
-      "de3",
       "pl1",
       "pl2",
       "nl1",
+      "nl2",
       "gb1",
-      "gb2"
+      "gb2",
+      "gb3"
     ]
   }
 }
