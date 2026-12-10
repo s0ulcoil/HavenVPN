@@ -17,13 +17,13 @@ PING_HOST = ".".join(["cp", "cloudflare", "com"])
 SOURCE_URLS = [f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum"]
 
 WHITELIST_SNI_KW = [
-    "cdn", "whitelist", "white", "yandex", "vk.com", "mail.ru", "sber",
+    "whitelist", "yandex", "vk.com", "mail.ru", "sber",
     "rutube", "ok.ru", "dzen", "ozon", "wildberries", "gosuslugi", "avito",
-    "tinkoff", "mts", "megafon", "beeline", "tele2", "rostel"
+    "tinkoff", "mts", "megafon", "beeline", "tele2", "rostel", "hhcdn"
 ]
 
 COUNTRIES = {
-    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "cdn"]},
+    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел"]},
     "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
     "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
@@ -41,6 +41,9 @@ def gh_api_url(fn: str) -> str:
     return f"https://{API_HOST}/repos/{REPO_OWNER}/{REPO_NAME}/contents/{fn}"
 
 def detect_category(link: str, name: str) -> str | None:
+    nl = name.lower()
+    if any(kw in nl for kw in COUNTRIES["Белые списки"]["kw"]):
+        return "Белые списки"
     try:
         q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(link).query))
         for val in (q.get("sni", "").lower().strip(), q.get("host", "").lower().strip()):
@@ -48,11 +51,11 @@ def detect_category(link: str, name: str) -> str | None:
                 return "Белые списки"
     except Exception:
         pass
-    nl = name.lower()
     for c, info in COUNTRIES.items():
-        if any(kw.lower() in nl for kw in info["kw"]):
+        if c != "Белые списки" and any(kw.lower() in nl for kw in info["kw"]):
             return c
     return None
+
 
 def split_headers_and_body(raw: str) -> tuple[list[str], str]:
     h, b, started = [], [], False
