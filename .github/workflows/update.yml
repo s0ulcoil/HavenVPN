@@ -20,12 +20,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Xray & dependencies
-        run: |
-          pip install requests pysocks
-          curl -sL "https://github.com" -o xray.zip
-          unzip -q xray.zip xray -d /usr/local/bin/
-          chmod +x /usr/local/bin/xray
+      - name: Install dependencies
+        run: pip install requests
 
       - name: Run parser
         env:
