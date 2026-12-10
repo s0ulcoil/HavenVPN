@@ -2,7 +2,7 @@ name: Update HavenAuto
 
 on:
   schedule:
-    - cron: '*/6 * * * *'  # Проверка обновлений каждые 6 минут
+    - cron: '*/6 * * * *' # Проверка каждые 15 минут
   workflow_dispatch:
 
 permissions:
@@ -20,8 +20,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install requests
+      - name: Install Xray & dependencies
+        run: |
+          pip install requests pysocks
+          curl -sL https://github.com -o xray.zip
+          unzip -q xray.zip xray -d /usr/local/bin/
+          chmod +x /usr/local/bin/xray
 
       - name: Run parser
         env:
