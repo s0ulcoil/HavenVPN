@@ -118,7 +118,6 @@ def link_to_xray_outbound(link: str, tag: str) -> dict | None:
     return {"tag": tag, "protocol": "vless", "settings": {"vnext": [{"address": p.hostname, "port": port, "users": [u]}]}, "streamSettings": stream}
 
 def check_outbound_alive(ob: dict) -> bool:
-    """Поднимает временный Xray на свободном порту и проверяет реальный отклик сервера."""
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
         local_port = s.getsockname()[1]
@@ -200,9 +199,13 @@ def update_subscriptions():
         seen.add(base)
         candidates.append((c, base, ob))
 
-    # Проверяем все подходящие ключи параллельно в 10 потоков
+    # Белые списки пропускаем без проверки, остальные проверяем через Xray
+    def verify_item(item):
+        c, _, ob = item
+        return True if c == "Белые списки" else check_outbound_alive(ob)
+
     with ThreadPoolExecutor(max_workers=10) as pool:
-        results = list(pool.map(lambda item: check_outbound_alive(item[2]), candidates))
+        results = list(pool.map(verify_item, candidates))
 
     counts = {c: 0 for c in COUNTRIES}
     obs_main, tags_main, ready_main = [], [], []
@@ -233,7 +236,6 @@ def update_subscriptions():
     obs = obs_main + obs_bs
     tags = tags_main + tags_bs
     if not obs:
-        print("Ни один сервер не прошел проверку пинга.")
         return
 
     new_hash = hashlib.sha256("\n".join(ready).encode("utf-8")).hexdigest()[:16]
@@ -255,7 +257,7 @@ def update_subscriptions():
         b["fallbackTag"] = "direct"
     ok_a = put_github_file(AUTO_FILE, "\n".join(a_hdr) + "\n\n" + json.dumps(cfg, ensure_ascii=False, indent=2), a_sha, "Auto-update HavenAuto")
     if ok_m and ok_a:
-        print(f"Обновлено рабочих ключей: {len(obs)} шт.")
+        print(f"Обновлено ключей: {len(obs)} шт.")
         send_telegram_report(counts, counts["Белые списки"])
 
 if __name__ == "__main__":
