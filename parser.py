@@ -15,7 +15,10 @@ API_HOST = ".".join(["api", "github", "com"])
 TG_HOST = ".".join(["api", "telegram", "org"])
 DONATE_HOST = ".".join(["pay", "cloudtips", "ru"])
 PING_HOST = ".".join(["cp", "cloudflare", "com"])
-SOURCE_URLS = [f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/sigridforum"]
+SOURCE_URLS = [
+    f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/allhiddifyvpn",
+    "https://pozor.bond/sub/unlisted-vpn-free?clckid=20a5a6f3"
+]
 
 WHITELIST_SNI_KW = [
     "whitelist", "yandex", "vk.com", "mail.ru", "sber",
@@ -24,7 +27,7 @@ WHITELIST_SNI_KW = [
 ]
 
 COUNTRIES = {
-    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел"]},
+    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "lte"]},
     "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
     "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
@@ -56,6 +59,7 @@ def detect_category(link: str, name: str) -> str | None:
         if c != "Белые списки" and any(kw.lower() in nl for kw in info["kw"]):
             return c
     return None
+
 def split_headers_and_body(raw: str) -> tuple[list[str], str]:
     h, b, started = [], [], False
     for line in raw.splitlines():
