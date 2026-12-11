@@ -210,7 +210,20 @@ def update_subscriptions():
     if not obs:
         return
 
-    ready.sort(key=lambda x: "Белые списки" in urllib.parse.unquote(x))
+    country_order = {c: idx for idx, c in enumerate(COUNTRIES) if c != "Белые списки"}
+
+    def sort_key(link_str: str):
+        label = urllib.parse.unquote(link_str.split("#", 1)[1])
+        if "Белые списки" in label:
+            num = int(label.rsplit("#", 1)[1]) if "#" in label else 0
+            return (1, 999, num)
+        for c, idx in country_order.items():
+            if f" {c} #" in label:
+                num = int(label.rsplit("#", 1)[1])
+                return (0, idx, num)
+        return (0, 998, 0)
+
+    ready.sort(key=sort_key)
 
     ann = build_announce_header()
     m_hdr.append(ann)
@@ -229,3 +242,4 @@ def update_subscriptions():
 
 if __name__ == "__main__":
     update_subscriptions()
+
