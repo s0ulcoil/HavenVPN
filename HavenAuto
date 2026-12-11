@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTEuMTIuMjAyNiAxNTowMSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTEuMTIuMjAyNiAxNjowMSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор ",
@@ -44,6 +44,36 @@
   "outbounds": [
     {
       "tag": "bs1",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "ultrade9.scalenot.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "a9326747-fcd9-466d-b451-9495457edfae",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "storage.yandexcloud.net",
+          "fingerprint": "firefox",
+          "publicKey": "569wS1NplrATtDNPloCVs9H6kA2W05ab9KNMO7LFIhs",
+          "shortId": "54861d36",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "bs2",
       "protocol": "vless",
       "settings": {
         "vnext": [
@@ -168,6 +198,36 @@
       "settings": {
         "vnext": [
           {
+            "address": "ultrapl16.scalenot.com",
+            "port": 443,
+            "users": [
+              {
+                "id": "a9326747-fcd9-466d-b451-9495457edfae",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "ultrapl16.scalenot.com",
+          "fingerprint": "firefox",
+          "publicKey": "KG_bLNMYG1O7yES8_6mAhZjjv8f5u759ZP86i5hIETo",
+          "shortId": "48900d5e744ad448",
+          "spiderX": "/"
+        }
+      }
+    },
+    {
+      "tag": "pl2",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
             "address": "ultrapl10.scalenot.com",
             "port": 443,
             "users": [
@@ -223,36 +283,6 @@
       }
     },
     {
-      "tag": "bs2",
-      "protocol": "vless",
-      "settings": {
-        "vnext": [
-          {
-            "address": "ultrade9.scalenot.com",
-            "port": 443,
-            "users": [
-              {
-                "id": "a9326747-fcd9-466d-b451-9495457edfae",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
-              }
-            ]
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "tcp",
-        "security": "reality",
-        "realitySettings": {
-          "serverName": "storage.yandexcloud.net",
-          "fingerprint": "firefox",
-          "publicKey": "569wS1NplrATtDNPloCVs9H6kA2W05ab9KNMO7LFIhs",
-          "shortId": "54861d36",
-          "spiderX": "/"
-        }
-      }
-    },
-    {
       "tag": "tr1",
       "protocol": "vless",
       "settings": {
@@ -298,12 +328,13 @@
         "tag": "BALANCER",
         "selector": [
           "bs1",
+          "bs2",
           "nl1",
           "fi1",
           "fi2",
           "pl1",
+          "pl2",
           "de1",
-          "bs2",
           "tr1"
         ],
         "fallbackTag": "direct",
@@ -336,12 +367,13 @@
     },
     "subjectSelector": [
       "bs1",
+      "bs2",
       "nl1",
       "fi1",
       "fi2",
       "pl1",
+      "pl2",
       "de1",
-      "bs2",
       "tr1"
     ]
   }
