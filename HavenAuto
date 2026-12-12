@@ -1,7 +1,7 @@
 #profile-title: Haven vpn
 #support-url: https://t.me/HavenVPNrobot
 #profile-update-interval: 3
-#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTIuMTIuMjAyNiAwNDoyOSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
+#announce:  base64: ICAg0L/QvtGB0LvQtdC00L3QtdC1INC+0LHQvdC+0LLQu9C10L3QuNC1IDogMTIuMTIuMjAyNiAwNTowMSDQnNCh0JoKICAgICDQv9C10YDQtdC0INC/0L7QtNC60LvRjtGH0LXQvdC40LXQvCDQv9GA0L7QstC10YDRj9C50YLQtSDQv9C40L3QsyAtIOKPse+4jyAKICAgICAgICAgICAg0L3QtSDRgNCw0LHQvtGC0LDQtdGCPyDQvtCx0L3QvtCy0LjRgtC1IC0g8J+UhO+4jwogICAgICAgICAgICAg0YLQsyDQutCw0L3QsNC7IEBoaWRkZW53aWtpcGVkaWE=
 
 {
   "remarks": "🇪🇺 HavenVPN | Автовыбор ",
@@ -841,13 +841,12 @@
       "settings": {
         "vnext": [
           {
-            "address": "45.43.75.95",
-            "port": 443,
+            "address": "51.89.194.151",
+            "port": 2053,
             "users": [
               {
-                "id": "e4098eab-0482-4be6-90fc-3ff75e85699c",
-                "encryption": "none",
-                "flow": "xtls-rprx-vision"
+                "id": "7a321450-69a3-4fe5-b347-ad2169e5d284",
+                "encryption": "none"
               }
             ]
           }
@@ -857,10 +856,10 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
-          "serverName": "joyn.de",
-          "fingerprint": "edge",
-          "publicKey": "cLxj1FLD8mlfIjEhNcR_4_zKq6Zvdpt8qM5i1hqudTA",
-          "shortId": "",
+          "serverName": "www.apple.com",
+          "fingerprint": "chrome",
+          "publicKey": "OZR8SI6JUFl7nNcJHJb9gMFs_l9so3FRoYVHGNE9MFA",
+          "shortId": "c36042c276917a43",
           "spiderX": "/"
         }
       }
@@ -871,11 +870,11 @@
       "settings": {
         "vnext": [
           {
-            "address": "38.17.64.196",
+            "address": "206.1.96.90",
             "port": 443,
             "users": [
               {
-                "id": "45e66283-51ea-4184-8104-bef27b73b989",
+                "id": "a9326747-fcd9-466d-b451-9495457edfae",
                 "encryption": "none",
                 "flow": "xtls-rprx-vision"
               }
@@ -887,10 +886,10 @@
         "network": "tcp",
         "security": "reality",
         "realitySettings": {
-          "serverName": "6eceedt.tr2.safetunn.shop",
+          "serverName": "ultratr.scalenot.com",
           "fingerprint": "firefox",
-          "publicKey": "oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY",
-          "shortId": "35743ad235e9b7aa",
+          "publicKey": "KG_bLNMYG1O7yES8_6mAhZjjv8f5u759ZP86i5hIETo",
+          "shortId": "48900d5e744ad448",
           "spiderX": "/"
         }
       }
