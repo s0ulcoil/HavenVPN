@@ -17,7 +17,8 @@ DONATE_HOST = ".".join(["pay", "cloudtips", "ru"])
 PING_HOST = ".".join(["cp", "cloudflare", "com"])
 SOURCE_URLS = [
     f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/allhiddifyvpn",
-    "https://pozor.bond/sub/unlisted-vpn-free?clckid=20a5a6f3"
+    "https://pozor.bond/sub/unlisted-vpn-free?clckid=20a5a6f3",
+    f"https://{RAW_HOST}/Remiuc0ff/vpn-hiddifycode/refs/heads/main/wtf-vpn-v2"
 ]
 
 WHITELIST_SNI_KW = [
@@ -27,7 +28,7 @@ WHITELIST_SNI_KW = [
 ]
 
 COUNTRIES = {
-    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "lte"]},
+    "Белые списки": {"flag": "🇷🇺", "code": "bs", "kw": ["бел. списков", "белых списков", "whitelist", "обход бел", "lte", "глушилок"]},
     "Германия": {"flag": "🇩🇪", "code": "de", "kw": ["DE", "Germany", "Frankfurt", "🇩🇪"]},
     "Польша": {"flag": "🇵🇱", "code": "pl", "kw": ["PL", "Poland", "Warsaw", "🇵🇱"]},
     "Финляндия": {"flag": "🇫🇮", "code": "fi", "kw": ["FI", "Finland", "Helsinki", "🇫🇮"]},
